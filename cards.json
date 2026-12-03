@@ -1,0 +1,248 @@
+[
+  {
+    "id": "inicio", "solo_programada": true, "personaje": "Radio de emergencia", "emoji": "📻",
+    "texto": "Día 1. La Fiebre Gris se extiende por la ciudad. El grupo te mira: tú decides dónde refugiarse.",
+    "izq": { "texto": "El centro de la ciudad", "programa": { "carta": "ciudad", "en_dias": 1 } },
+    "der": { "texto": "Las afueras", "programa": { "carta": "afueras", "en_dias": 1 } }
+  },
+  {
+    "id": "ciudad", "solo_programada": true, "personaje": "Sargento Molina", "emoji": "🎖️",
+    "texto": "Dos opciones en el centro: el centro comercial, lleno de latas, o el metro, fácil de cerrar.",
+    "izq": { "texto": "Centro comercial", "efectos": { "comida": 15, "defensas": -10 }, "marcas": ["refugio_centro"] },
+    "der": { "texto": "El metro", "efectos": { "defensas": 15, "moral": -10 }, "marcas": ["refugio_metro"] }
+  },
+  {
+    "id": "afueras", "solo_programada": true, "personaje": "Dra. Inés", "emoji": "🩺",
+    "texto": "En las afueras hay una escuela con gimnasio y una granja con huerto. ¿Cuál?",
+    "izq": { "texto": "La escuela", "efectos": { "moral": 15, "comida": -10 }, "marcas": ["refugio_escuela"] },
+    "der": { "texto": "La granja", "efectos": { "comida": 10, "medicina": -10 }, "marcas": ["refugio_granja"] }
+  },
+  {
+    "id": "horda", "solo_programada": true, "personaje": "La horda", "emoji": "🧟",
+    "texto": "¡La horda! Cientos de ellos golpean los muros. Se oyen gemidos hasta en los sueños.",
+    "izq": { "texto": "Defender los muros", "efectos": { "defensas": -20, "moral": 5 } },
+    "der": { "texto": "Escondernos en silencio", "efectos": { "moral": -15, "comida": -10 } }
+  },
+  {
+    "id": "mordido_oculto", "unica": true, "requiere": { "dia_max": 30 }, "personaje": "Desconocido", "emoji": "🧥",
+    "texto": "Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».",
+    "izq": { "texto": "Registrarlo", "efectos": { "moral": -10 } },
+    "der": { "texto": "Dejarlo pasar", "efectos": { "moral": 5 }, "programa": { "carta": "grito_dormitorio", "en_dias": 6 } }
+  },
+  {
+    "id": "grito_dormitorio", "solo_programada": true, "personaje": "Alarma", "emoji": "⚠️",
+    "texto": "Gritos en el dormitorio. El hombre de la manga bajada ya no es un hombre.",
+    "izq": { "texto": "Disparar", "efectos": { "defensas": -5, "moral": -15 } },
+    "der": { "texto": "Intentar razonar con él", "muerte": "Intentaste razonar con lo que quedaba de él. No escuchó. Mordió." }
+  },
+  {
+    "id": "ninos_puerta", "personaje": "Dos niños", "emoji": "🧒",
+    "texto": "Dos niños golpean la puerta. Su padre está herido a dos calles de aquí.",
+    "izq": { "texto": "No abrir", "efectos": { "moral": -15 } },
+    "der": { "texto": "Enviar a alguien", "efectos": { "defensas": -10, "medicina": -10, "moral": 15 } }
+  },
+  {
+    "id": "racion", "personaje": "Doña Carmen", "emoji": "🍲",
+    "texto": "La despensa baja, cariño. ¿Más ración para los que trabajan o para los niños?",
+    "izq": { "texto": "Los que trabajan", "efectos": { "defensas": 10, "moral": -10 } },
+    "der": { "texto": "Los niños", "efectos": { "moral": 10, "defensas": -5, "comida": -5 } }
+  },
+  {
+    "id": "kevin_atun", "personaje": "Kevin", "emoji": "📱",
+    "texto": "¿Me das una lata de atún? Es para un unboxing. Mis seguidores lo necesitan.",
+    "izq": { "texto": "No tienes seguidores", "efectos": { "moral": -5 } },
+    "der": { "texto": "Toma, Kevin", "efectos": { "comida": -5, "moral": 10 } }
+  },
+  {
+    "id": "kevin_directo", "personaje": "Kevin", "emoji": "📱",
+    "texto": "Voy a hacer un directo desde el tejado. Con flash. Para el algoritmo.",
+    "izq": { "texto": "Prohibido", "efectos": { "moral": -5 } },
+    "der": { "texto": "Los zombis también son audiencia", "efectos": { "defensas": -15, "moral": 10 } }
+  },
+  {
+    "id": "ramiro_tomates", "personaje": "Don Ramiro", "emoji": "🍅",
+    "texto": "Mis tomates necesitan agua. Más que tú. Más que nadie.",
+    "izq": { "texto": "El agua es para la gente", "efectos": { "comida": -5, "moral": 5 } },
+    "der": { "texto": "Para los tomates", "efectos": { "comida": 15, "medicina": -10 } }
+  },
+  {
+    "id": "ramiro_independencia", "unica": true, "requiere": { "dia_min": 20 }, "personaje": "Don Ramiro", "emoji": "🍅",
+    "texto": "Declaro el huerto República Independiente del Tomate. Tenemos himno.",
+    "izq": { "texto": "Reconocer la república", "efectos": { "moral": 10, "comida": -10 } },
+    "der": { "texto": "Anexionar el huerto", "efectos": { "comida": 10, "moral": -15 } }
+  },
+  {
+    "id": "ramiro_regalo", "unica": true, "requiere": { "dia_min": 10 }, "personaje": "Don Ramiro", "emoji": "🍅",
+    "texto": "Te he guardado el tomate más grande. No digas que nunca te doy nada.",
+    "izq": { "texto": "Comérmelo entero", "muerte": "Te lo comiste de un bocado. Era demasiado grande. Don Ramiro dice que fue culpa tuya." },
+    "der": { "texto": "Compartirlo", "efectos": { "moral": 10, "comida": 5 } }
+  },
+  {
+    "id": "firulais", "personaje": "Firulais", "emoji": "🐕",
+    "texto": "¡Guau!",
+    "izq": { "texto": "Acariciar", "efectos": { "moral": 5 } },
+    "der": { "texto": "Acariciar mucho", "efectos": { "moral": 10, "comida": -5 } }
+  },
+  {
+    "id": "firulais_brazo", "unica": true, "personaje": "Firulais", "emoji": "🐕",
+    "texto": "Firulais trae un brazo. No es de nadie del refugio. Esperemos.",
+    "izq": { "texto": "Enterrarlo", "efectos": { "moral": 5 } },
+    "der": { "texto": "Seguir su rastro", "efectos": { "defensas": 10, "moral": -10 } }
+  },
+  {
+    "id": "rata_mapa", "unica": true, "personaje": "«Rata»", "emoji": "🐀",
+    "texto": "Vendo mapa de la Zona Segura. Dibujado por mí. Con mucho cariño.",
+    "izq": { "texto": "Fuera de aquí", "efectos": { "moral": -5 } },
+    "der": { "texto": "Comprarlo", "efectos": { "comida": -15, "moral": 15 }, "marcas": ["mapa_rata"] }
+  },
+  {
+    "id": "rata_pastillas", "personaje": "«Rata»", "emoji": "🐀",
+    "texto": "Pastillas. Caducaron en 2019, pero tienen actitud. Te las cambio por comida.",
+    "izq": { "texto": "Ni hablar", "efectos": { "medicina": -5 } },
+    "der": { "texto": "Trato hecho", "efectos": { "comida": -10, "medicina": 15 } }
+  },
+  {
+    "id": "molina_armas", "personaje": "Sargento Molina", "emoji": "🎖️",
+    "texto": "Necesito más gente en los muros. Y que obedezcan sin preguntar.",
+    "izq": { "texto": "Aquí se vota", "efectos": { "moral": 10, "defensas": -10 } },
+    "der": { "texto": "Hazlo", "efectos": { "defensas": 15, "moral": -10 }, "marcas": ["molina_poder"] }
+  },
+  {
+    "id": "molina_toque", "unica": true, "requiere": { "marcas": ["molina_poder"] }, "personaje": "Sargento Molina", "emoji": "🎖️",
+    "texto": "Propongo toque de queda. Quien salga de noche no vuelve a entrar.",
+    "izq": { "texto": "Rechazar", "efectos": { "defensas": -10, "moral": 5 } },
+    "der": { "texto": "Ley aprobada", "efectos": { "defensas": 15, "moral": -15 }, "marcas": ["ley_toque"] }
+  },
+  {
+    "id": "molina_juicios", "unica": true, "requiere": { "marcas": ["ley_toque"] }, "personaje": "Sargento Molina", "emoji": "🎖️",
+    "texto": "Pillamos a uno robando latas. Propongo un juicio público. Que sirva de ejemplo.",
+    "izq": { "texto": "Perdonarlo", "efectos": { "moral": 5, "defensas": -10 } },
+    "der": { "texto": "Juicio público", "efectos": { "defensas": 15, "moral": -20 }, "marcas": ["ley_juicios"] }
+  },
+  {
+    "id": "ines_farmacia", "personaje": "Dra. Inés", "emoji": "🩺",
+    "texto": "Quiero ir a la farmacia del barrio. Sola tardo menos y hago menos ruido.",
+    "izq": { "texto": "Demasiado peligroso", "efectos": { "medicina": -10 } },
+    "der": { "texto": "Ve con cuidado", "efectos": { "medicina": 20, "defensas": -10 } }
+  },
+  {
+    "id": "ines_lucia", "unica": true, "requiere": { "dia_min": 10 }, "personaje": "Dra. Inés", "emoji": "🩺",
+    "texto": "Lucía tiene un arañazo de hace tres días. No ha enfermado. Quiero sacarle sangre.",
+    "izq": { "texto": "Ni se te ocurra", "efectos": { "moral": 10, "medicina": -5 } },
+    "der": { "texto": "Con cuidado", "efectos": { "medicina": 10, "moral": -5 }, "marcas": ["lucia_muestras"], "programa": { "carta": "ines_resultado", "en_dias": 7 } }
+  },
+  {
+    "id": "ines_resultado", "solo_programada": true, "personaje": "Dra. Inés", "emoji": "🩺",
+    "texto": "La sangre de Lucía frena el virus en las muestras. Necesito más. Mucha más.",
+    "izq": { "texto": "Lucía no es un laboratorio", "efectos": { "moral": 15, "medicina": -10 } },
+    "der": { "texto": "Lo que haga falta", "efectos": { "medicina": 25, "moral": -20 }, "marcas": ["lucia_sujeto"] }
+  },
+  {
+    "id": "lucia_dibujo", "personaje": "Lucía", "emoji": "👧",
+    "texto": "Te he hecho un dibujo. Eres tú matando zombis. Ese de ahí es Firulais.",
+    "izq": { "texto": "Ahora no puedo", "efectos": { "moral": -5, "defensas": 5 } },
+    "der": { "texto": "Gracias, Lucía", "efectos": { "moral": 10 } }
+  },
+  {
+    "id": "tomas_misa", "personaje": "Padre Tomás", "emoji": "✝️",
+    "texto": "Déjame dar misa los domingos. La gente necesita algo en lo que creer.",
+    "izq": { "texto": "Mejor que trabajen", "efectos": { "moral": -10, "comida": 5, "defensas": 5 } },
+    "der": { "texto": "Adelante, padre", "efectos": { "moral": 15 }, "marcas": ["tomas_misas"] }
+  },
+  {
+    "id": "tomas_purificados", "unica": true, "requiere": { "marcas": ["tomas_misas"], "dia_min": 20 }, "personaje": "Padre Tomás", "emoji": "✝️",
+    "texto": "El Señor me ha hablado: los mordidos son castigados. Entreguémoslos a la horda.",
+    "izq": { "texto": "Esto se acaba aquí", "efectos": { "moral": -15 } },
+    "der": { "texto": "…Que así sea", "efectos": { "moral": 10, "medicina": 10 }, "marcas": ["secta"] }
+  },
+  {
+    "id": "voz_radio", "unica": true, "personaje": "La Voz", "emoji": "📻",
+    "texto": "«…Zona Segura. Coordenadas cuatro-uno norte. Comida, médicos, muros. Venid…»",
+    "izq": { "texto": "Apagar la radio", "efectos": { "moral": -10 } },
+    "der": { "texto": "Escuchar cada noche", "efectos": { "moral": 10, "comida": -5 }, "marcas": ["voz_escuchada"] }
+  },
+  {
+    "id": "cuervos_comercio", "personaje": "Los Cuervos", "emoji": "🪶",
+    "texto": "Os cambiamos medicinas por comida. Un trato justo… para nosotros.",
+    "izq": { "texto": "Rechazar", "efectos": { "defensas": -5 } },
+    "der": { "texto": "Aceptar", "efectos": { "comida": -15, "medicina": 15 } }
+  },
+  {
+    "id": "cuervos_tributo", "requiere": { "dia_min": 25 }, "personaje": "Los Cuervos", "emoji": "🪶",
+    "texto": "Esta zona es nuestra. Pagad tributo o venimos a cobrarlo.",
+    "izq": { "texto": "Que vengan", "efectos": { "defensas": -15, "moral": 10 } },
+    "der": { "texto": "Pagamos", "efectos": { "comida": -15, "moral": -10 } }
+  },
+  {
+    "id": "marta_generador", "personaje": "Marta", "emoji": "🔧",
+    "texto": "El generador está muriendo. Si me traéis piezas de la ferretería, lo resucito.",
+    "izq": { "texto": "No hay tiempo", "efectos": { "moral": -10 } },
+    "der": { "texto": "Id a por ellas", "efectos": { "defensas": -10, "moral": 15 } }
+  },
+  {
+    "id": "exalcalde", "unica": true, "personaje": "El Exalcalde", "emoji": "🎩",
+    "texto": "Fui elegido democráticamente. Exijo la mejor habitación. Traigo provisiones.",
+    "izq": { "texto": "Aquí no hay alcaldes", "efectos": { "moral": 5, "comida": -5 } },
+    "der": { "texto": "Toda suya, señor alcalde", "efectos": { "comida": 15, "moral": -10 } }
+  },
+  {
+    "id": "gerardo", "unica": true, "personaje": "Gerardo", "emoji": "🧟",
+    "texto": "Alguien ha encadenado un zombi en el patio. Lleva corbata. Lo llaman Gerardo.",
+    "izq": { "texto": "Acabad con él", "efectos": { "moral": -5 } },
+    "der": { "texto": "Gerardo se queda", "efectos": { "moral": 15, "defensas": -10 }, "marcas": ["gerardo"] }
+  },
+  {
+    "id": "gemelos", "personaje": "Los gemelos Ortiz", "emoji": "👦",
+    "texto": "Hemos pillado a dos chavales robando latas. Son gemelos. Ninguno admite nada.",
+    "izq": { "texto": "Echadlos", "efectos": { "comida": 5, "moral": -10 } },
+    "der": { "texto": "Que se queden y trabajen", "efectos": { "comida": -10, "defensas": 10 } }
+  },
+  {
+    "id": "sombra", "unica": true, "requiere": { "dia_min": 15 }, "personaje": "La Sombra", "emoji": "🎯",
+    "texto": "Un disparo desde el edificio de enfrente abate a tres zombis. Alguien nos vigila.",
+    "izq": { "texto": "Responder con disparos", "efectos": { "defensas": -10, "moral": 5 } },
+    "der": { "texto": "Dejarle una ofrenda", "efectos": { "comida": -10, "defensas": 15 }, "marcas": ["sombra_amiga"] }
+  },
+  {
+    "id": "tormenta", "personaje": "Tormenta", "emoji": "🌧️",
+    "texto": "Llueve a cántaros. Podemos recoger agua… si alguien sube al tejado.",
+    "izq": { "texto": "Nadie sube", "efectos": { "comida": -5 } },
+    "der": { "texto": "Subid", "efectos": { "comida": 10, "medicina": -10 } }
+  },
+  {
+    "id": "ratas", "personaje": "Almacén", "emoji": "🐁",
+    "texto": "Plaga de ratas en el almacén. Se están comiendo lo poco que hay.",
+    "izq": { "texto": "Veneno", "efectos": { "comida": -5, "medicina": -10 } },
+    "der": { "texto": "¡Firulais, a por ellas!", "efectos": { "comida": -10, "moral": 10 } }
+  },
+  {
+    "id": "herido", "personaje": "Expedición", "emoji": "🎒",
+    "texto": "La expedición vuelve con un herido. No hay mordida… o eso dicen.",
+    "izq": { "texto": "Cuarentena", "efectos": { "moral": -10, "defensas": 5 } },
+    "der": { "texto": "A la enfermería", "efectos": { "medicina": -10, "moral": 10 } }
+  },
+  {
+    "id": "centro_escaleras", "requiere": { "marcas": ["refugio_centro"] }, "personaje": "Marta", "emoji": "🛒",
+    "texto": "Si encendemos las escaleras mecánicas al revés, serían una trampa perfecta.",
+    "izq": { "texto": "Ahorrar energía", "efectos": { "moral": -5 } },
+    "der": { "texto": "Encenderlas", "efectos": { "defensas": 15, "comida": -10 } }
+  },
+  {
+    "id": "metro_tunel", "requiere": { "marcas": ["refugio_metro"] }, "personaje": "Vigía", "emoji": "🚇",
+    "texto": "Ruidos en el túnel 3. Algo arrastra los pies. Muchos algos.",
+    "izq": { "texto": "Tapiar el túnel", "efectos": { "defensas": 10, "comida": -10 } },
+    "der": { "texto": "Explorarlo", "efectos": { "medicina": 10, "defensas": -15 } }
+  },
+  {
+    "id": "escuela_timbre", "requiere": { "marcas": ["refugio_escuela"] }, "personaje": "Un niño", "emoji": "🔔",
+    "texto": "Un niño ha tocado el timbre de la escuela. Todo el barrio lo ha oído. Todo.",
+    "izq": { "texto": "Castigarlo", "efectos": { "moral": -10, "defensas": -5 } },
+    "der": { "texto": "Reforzar la puerta", "efectos": { "defensas": -15, "comida": -5, "moral": 5 } }
+  },
+  {
+    "id": "granja_cosecha", "requiere": { "marcas": ["refugio_granja"] }, "personaje": "Don Ramiro", "emoji": "🌾",
+    "texto": "Hay que cosechar ya. Necesito a tus vigilantes en el campo.",
+    "izq": { "texto": "La seguridad primero", "efectos": { "comida": -10, "defensas": 5 } },
+    "der": { "texto": "A cosechar", "efectos": { "comida": 20, "defensas": -15 } }
+  }
+]

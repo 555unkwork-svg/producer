@@ -1,0 +1,136 @@
+:root {
+  --fondo: #1b1d17;
+  --papel: #e8dcc0;
+  --tinta: #2a2620;
+  --oxido: #b5542c;
+  --gris: #8a8676;
+  --claro: #f2ead6;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fondo);
+  color: var(--claro);
+  font-family: Georgia, 'Times New Roman', serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#juego, #muerte {
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+}
+
+.barras {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: 8px 0 16px;
+}
+
+.barra { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.icono { font-size: 28px; line-height: 1; }
+.nivel { width: 10px; height: 48px; border-radius: 5px; background: #333528; overflow: hidden; display: flex; align-items: flex-end; }
+.nivel i { display: block; width: 100%; background: var(--papel); transition: height .4s ease; }
+.barra.sube .nivel i { background: #9bbf6a; }
+.barra.baja .nivel i { background: var(--oxido); }
+
+/* Indica qué barra cambiará, sin decir cuánto ni hacia dónde */
+.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--claro); opacity: 0; transform: scale(.5); transition: opacity .15s, transform .15s; }
+.punto.on { opacity: 1; transform: scale(1); }
+.punto.grande { width: 12px; height: 12px; }
+
+#texto {
+  min-height: 5.5em;
+  margin: 8px 0 16px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  text-align: center;
+  display: flex;
+  align-items: center;
+}
+
+.mesa { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+
+.carta {
+  position: relative;
+  width: min(72vw, 300px);
+  aspect-ratio: 3 / 4;
+  max-height: 100%;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: transform .25s ease;
+  outline: none;
+}
+.carta:focus-visible { box-shadow: 0 0 0 3px var(--oxido), 0 10px 30px rgba(0, 0, 0, .5); }
+.carta.arrastrando { transition: none; cursor: grabbing; }
+.emoji { font-size: min(32vw, 130px); line-height: 1; pointer-events: none; }
+
+.opcion {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 14px;
+  background: rgba(27, 29, 23, .85);
+  color: var(--claro);
+  border-radius: 18px 18px 0 0;
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity .15s;
+  pointer-events: none;
+}
+.opcion.on { opacity: 1; }
+.opcion.izq { text-align: left; }
+.opcion.der { text-align: right; }
+
+.personaje { margin: 14px 0 6px; font-size: 1.1rem; color: var(--gris); font-style: italic; }
+
+.botones { display: flex; gap: 12px; width: 100%; }
+button {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #4a4a3c;
+  border-radius: 12px;
+  background: #26281f;
+  color: var(--claro);
+  font: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid var(--oxido); outline-offset: 2px; }
+@media (hover: hover) { button:hover { background: #33362a; } }
+#btn-izq::before { content: '← '; color: var(--gris); }
+#btn-der::after { content: ' →'; color: var(--gris); }
+
+footer { margin-top: 12px; font-size: .85rem; color: var(--gris); }
+
+#muerte { justify-content: center; text-align: center; gap: 8px; }
+.calavera { font-size: 72px; margin: 0; }
+#muerte h1 { color: var(--oxido); margin: 0; }
+#muerte-texto { font-size: 1.15rem; line-height: 1.5; }
+#muerte-dias { color: var(--gris); }
+#btn-reiniciar { flex: 0; padding: 14px 24px; margin-top: 16px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

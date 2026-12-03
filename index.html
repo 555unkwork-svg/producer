@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1d17">
+  <meta name="description" content="Lidera un refugio en el apocalipsis zombie. Desliza para decidir.">
+  <title>Último Refugio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="juego">
+    <header class="barras" aria-label="Recursos del refugio">
+      <div class="barra" data-r="comida"><span class="punto"></span><span class="icono" aria-hidden="true">🥫</span><span class="nivel"><i></i></span><span class="sr">Comida</span></div>
+      <div class="barra" data-r="defensas"><span class="punto"></span><span class="icono" aria-hidden="true">🛡️</span><span class="nivel"><i></i></span><span class="sr">Defensas</span></div>
+      <div class="barra" data-r="moral"><span class="punto"></span><span class="icono" aria-hidden="true">❤️</span><span class="nivel"><i></i></span><span class="sr">Moral</span></div>
+      <div class="barra" data-r="medicina"><span class="punto"></span><span class="icono" aria-hidden="true">💉</span><span class="nivel"><i></i></span><span class="sr">Medicina</span></div>
+    </header>
+
+    <p id="texto" aria-live="polite"></p>
+
+    <div class="mesa">
+      <div id="carta" class="carta" tabindex="0" aria-describedby="texto">
+        <span id="opcion" class="opcion" aria-hidden="true"></span>
+        <span id="emoji" class="emoji" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p id="personaje" class="personaje"></p>
+
+    <div class="botones">
+      <button id="btn-izq" type="button"></button>
+      <button id="btn-der" type="button"></button>
+    </div>
+
+    <footer><span id="dia"></span> · <span id="record"></span></footer>
+  </main>
+
+  <section id="muerte" hidden aria-live="assertive">
+    <p class="calavera" aria-hidden="true">💀</p>
+    <h1>Fin del líder</h1>
+    <p id="muerte-texto"></p>
+    <p id="muerte-dias"></p>
+    <button id="btn-reiniciar" type="button">Un nuevo líder toma el mando</button>
+  </section>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
