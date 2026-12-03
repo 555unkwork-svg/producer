@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Último Refugio · Fuentes para los nombres</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Display:wght@900&family=Rubik+Distressed&family=Rubik+Dirt&family=Special+Elite&family=Spectral:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{--negro:#070504;--luz:#ffb347;--horda:#e0352c;--hueso:#f3e6cc;--gris:#a89a86}
+body{margin:0;background:var(--negro);color:var(--hueso);font:17px/1.5 Spectral,serif;padding:48px 40px}
+h1{font:400 34px/1.1 Spectral,serif;margin:0 0 6px}
+.intro{color:var(--gris);margin:0 0 32px;max-width:62ch}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.op{background:radial-gradient(120% 90% at 50% 10%,#3a1f0a 0%,#120a05 60%,var(--negro) 100%);border-radius:14px;padding:26px 24px 22px}
+.num{font:400 14px Spectral,serif;color:var(--gris);margin:0}
+.titulo{font-size:54px;line-height:.95;margin:10px 0 14px;color:var(--hueso);text-transform:uppercase}
+.nombre{font-size:34px;line-height:1;color:var(--luz);margin:0 0 6px}
+.horda{font-size:34px;line-height:1;color:var(--horda);margin:0 0 14px}
+.cuerpo{margin:0 0 14px;font:16px/1.5 Spectral,serif;letter-spacing:0}
+.cuerpo em{color:var(--luz)}
+.nota{font:15px/1.5 Spectral,serif;letter-spacing:0;color:var(--gris);margin:0;border-top:1px solid #2a1d12;padding-top:10px}
+.roida{filter:url(#roida)}
+.f1{font-family:Anton,sans-serif;letter-spacing:.01em}
+.f2{font-family:"Big Shoulders Display",sans-serif;font-weight:900;letter-spacing:.02em}
+.f3{font-family:"Rubik Distressed",sans-serif}
+.f4{font-family:"Rubik Dirt",sans-serif}
+.f5{font-family:"Special Elite",monospace}
+.f1 .titulo,.f2 .titulo{font-size:64px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="roida" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="4" result="ondas"/>
+    <feDisplacementMap in="SourceGraphic" in2="ondas" scale="3" result="borde"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="9" result="grano"/>
+    <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -16 10.4" result="huecos"/>
+    <feComposite in="borde" in2="huecos" operator="in"/>
+  </filter>
+</svg>
+
+<h1>Fuentes para los nombres</h1>
+<p class="intro">Letra condensada, pesada y desgastada, en la línea de las series de supervivencia, pero sin copiar ningún logotipo. El texto de las cartas sigue en Spectral. Todas son gratuitas (Google Fonts).</p>
+
+<div class="rejilla">
+  <section class="op f1">
+    <p class="num">1 · Anton roída</p>
+    <p class="titulo roida">Último Refugio</p>
+    <p class="nombre roida">El Desconocido</p>
+    <p class="horda roida">La Horda</p>
+    <p class="cuerpo">Un hombre pide entrar. Lleva la manga bajada. <em>«Es solo un resfriado».</em></p>
+    <p class="nota">La más cercana a lo que buscas: alta, estrecha y con los bordes comidos. El desgaste es un filtro, así que se puede subir o bajar.</p>
+  </section>
+  <section class="op f2">
+    <p class="num">2 · Big Shoulders roída</p>
+    <p class="titulo roida">Último Refugio</p>
+    <p class="nombre roida">El Desconocido</p>
+    <p class="horda roida">La Horda</p>
+    <p class="cuerpo">Un hombre pide entrar. Lleva la manga bajada. <em>«Es solo un resfriado».</em></p>
+    <p class="nota">Todavía más estrecha y vertical, como un cartel de carretera abandonado. Cabe mucho texto en poco ancho.</p>
+  </section>
+  <section class="op f3">
+    <p class="num">3 · Rubik Distressed</p>
+    <p class="titulo">Último Refugio</p>
+    <p class="nombre">El Desconocido</p>
+    <p class="horda">La Horda</p>
+    <p class="cuerpo">Un hombre pide entrar. Lleva la manga bajada. <em>«Es solo un resfriado».</em></p>
+    <p class="nota">Desgaste de serie, más ancha y redonda. Más de videojuego que de serie de televisión.</p>
+  </section>
+  <section class="op f4">
+    <p class="num">4 · Rubik Dirt</p>
+    <p class="titulo">Último Refugio</p>
+    <p class="nombre">El Desconocido</p>
+    <p class="horda">La Horda</p>
+    <p class="cuerpo">Un hombre pide entrar. Lleva la manga bajada. <em>«Es solo un resfriado».</em></p>
+    <p class="nota">Sucia, como pintada con plantilla y espray. Se ensucia más que la 3.</p>
+  </section>
+  <section class="op f5">
+    <p class="num">5 · Special Elite</p>
+    <p class="titulo">Último Refugio</p>
+    <p class="nombre">El Desconocido</p>
+    <p class="horda">La Horda</p>
+    <p class="cuerpo">Un hombre pide entrar. Lleva la manga bajada. <em>«Es solo un resfriado».</em></p>
+    <p class="nota">Máquina de escribir gastada: más de diario de superviviente o de informe militar que de cartel.</p>
+  </section>
+</div>
+</body>
+</html>
