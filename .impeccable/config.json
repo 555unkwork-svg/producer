@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "docs/arte/propuestas-v2.html"
+        ],
+        "createdAt": "2026-12-03T09:35:51.498Z",
+        "reason": "Claude: docs/arte/propuestas-v2.html es una lámina de presentación de estilos (marcos de móvil con maquetas dentro), no una pantalla del juego"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "docs/arte/propuestas-v2.html"
+        ],
+        "createdAt": "2026-12-03T09:35:51.506Z",
+        "reason": "Claude: docs/arte/propuestas-v2.html es una lámina de presentación de estilos (marcos de móvil con maquetas dentro), no una pantalla del juego"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/arte/propuestas-v2.html"
+        ],
+        "createdAt": "2026-12-03T09:35:51.513Z",
+        "reason": "Claude: docs/arte/propuestas-v2.html es una lámina de presentación de estilos (marcos de móvil con maquetas dentro), no una pantalla del juego"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "docs/arte/propuestas-v2.html"
+        ],
+        "createdAt": "2026-12-03T09:35:51.521Z",
+        "reason": "Claude: docs/arte/propuestas-v2.html es una lámina de presentación de estilos (marcos de móvil con maquetas dentro), no una pantalla del juego"
+      }
+    ]
+  }
+}
