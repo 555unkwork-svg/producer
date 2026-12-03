@@ -1,10 +1,18 @@
+/* Teatro de sombras: una sábana iluminada por el fuego; todo lo demás es negro. Ver docs/arte/sombras.html */
+@font-face { font-family: 'Rubik Dirt'; src: url(fonts/rubik-dirt.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Spectral; src: url(fonts/spectral.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Spectral; font-style: italic; src: url(fonts/spectral-italic.woff2) format('woff2'); font-display: swap; }
+
 :root {
-  --fondo: #1b1d17;
-  --papel: #e8dcc0;
-  --tinta: #2a2620;
-  --oxido: #b5542c;
-  --gris: #8a8676;
-  --claro: #f2ead6;
+  --negro: #070504;
+  --luz: #ffb347;
+  --brasa: #e8701e;
+  --horda: #ff6a4a;
+  --frio: #8fb4dc;
+  --hueso: #f3e6cc;
+  --gris: #a89a86;
+  --boton: #16110d;
+  --brillo: #ffb347; /* color del resplandor detrás de la sábana; cambia con la luz */
 }
 
 * { box-sizing: border-box; }
@@ -13,9 +21,9 @@
 html, body {
   margin: 0;
   height: 100%;
-  background: var(--fondo);
-  color: var(--claro);
-  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--negro);
+  color: var(--hueso);
+  font: 17px/1.4 Spectral, Georgia, serif;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
 }
@@ -27,52 +35,53 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) 18px max(14px, env(safe-area-inset-bottom));
 }
+#juego { background: radial-gradient(70% 45% at 50% 52%, color-mix(in srgb, var(--brillo) 16%, transparent), transparent 70%); }
+#juego.luz-roja { --brillo: #e2451e; }
+#juego.luz-fria { --brillo: #6d9ccf; }
+#juego.luz-roja .personaje { color: var(--horda); }
+#juego.luz-fria .personaje { color: var(--frio); }
 
-.barras {
-  display: flex;
-  justify-content: space-around;
-  width: 100%;
-  padding: 8px 0 16px;
-}
+/* Recursos: recortes que se llenan de luz */
+.barras { display: flex; justify-content: space-around; width: 100%; padding: 4px 0 6px; }
+.barra { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.barra svg { width: 44px; height: 44px; }
+.vacio { fill: #2a211b; }
+.lleno { fill: var(--luz); transition: transform .4s ease, fill .2s; }
+.barra.peligro .lleno { fill: #ff4a2a; }
+.barra.sube .lleno { fill: var(--hueso); }
+.barra.baja .lleno { fill: #ff4a2a; }
 
-.barra { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.icono { font-size: 28px; line-height: 1; }
-.nivel { width: 10px; height: 48px; border-radius: 5px; background: #333528; overflow: hidden; display: flex; align-items: flex-end; }
-.nivel i { display: block; width: 100%; background: var(--papel); transition: height .4s ease; }
-.barra.sube .nivel i { background: #9bbf6a; }
-.barra.baja .nivel i { background: var(--oxido); }
-
-/* Indica qué barra cambiará, sin decir cuánto ni hacia dónde */
-.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--claro); opacity: 0; transform: scale(.5); transition: opacity .15s, transform .15s; }
+/* Indica qué recurso cambiará, sin decir cuánto ni hacia dónde */
+.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--hueso); opacity: 0; transform: scale(.5); transition: opacity .15s, transform .15s; }
 .punto.on { opacity: 1; transform: scale(1); }
 .punto.grande { width: 12px; height: 12px; }
 
 #texto {
-  min-height: 5.5em;
-  margin: 8px 0 16px;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  min-height: 5.6em;
+  margin: 4px 4px 12px;
+  font-size: 1.12rem;
+  line-height: 1.38;
   text-align: center;
   display: flex;
   align-items: center;
+  text-wrap: balance;
 }
 
 .mesa { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
 
+/* La sábana */
 .carta {
   position: relative;
-  width: min(72vw, 300px);
-  aspect-ratio: 3 / 4;
-  max-height: 100%;
-  background: var(--papel);
-  color: var(--tinta);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 100%;
+  max-height: 400px;
+  max-width: 100%;
+  aspect-ratio: 272 / 368;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--negro);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--brillo) 22%, transparent);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -80,18 +89,23 @@ html, body {
   transition: transform .25s ease;
   outline: none;
 }
-.carta:focus-visible { box-shadow: 0 0 0 3px var(--oxido), 0 10px 30px rgba(0, 0, 0, .5); }
+.carta:focus-visible { box-shadow: 0 0 0 3px var(--luz); }
 .carta.arrastrando { transition: none; cursor: grabbing; }
-.emoji { font-size: min(32vw, 130px); line-height: 1; pointer-events: none; }
+#escena { width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* Al deslizar, la luz se va al lado contrario y la sombra se estira */
+.foco, .sombra { transform-origin: 136px 368px; transition: transform .25s ease; }
+.foco { transform: translateX(calc(var(--dx, 0) * -.35px)); }
+.sombra { transform: translateX(calc(var(--dx, 0) * -.2px)) skewX(calc(var(--dx, 0) * .05deg)); }
+.carta.arrastrando .foco, .carta.arrastrando .sombra { transition: none; }
 
 .opcion {
   position: absolute;
   top: 0; left: 0; right: 0;
-  padding: 14px;
-  background: rgba(27, 29, 23, .85);
-  color: var(--claro);
-  border-radius: 18px 18px 0 0;
-  font-size: 1rem;
+  padding: 12px 14px 10px;
+  background: var(--negro);
+  color: var(--luz);
+  font: 1.1rem/1.15 'Rubik Dirt', sans-serif;
   opacity: 0;
   transition: opacity .15s;
   pointer-events: none;
@@ -99,38 +113,43 @@ html, body {
 .opcion.on { opacity: 1; }
 .opcion.izq { text-align: left; }
 .opcion.der { text-align: right; }
+.opcion.izq::before { content: '← '; }
+.opcion.der::after { content: ' →'; }
 
-.personaje { margin: 14px 0 6px; font-size: 1.1rem; color: var(--gris); font-style: italic; }
+.personaje { margin: 12px 0 10px; font: 1.5rem/1 'Rubik Dirt', sans-serif; color: var(--luz); text-align: center; }
 
-.botones { display: flex; gap: 12px; width: 100%; }
+.botones { display: flex; gap: 10px; width: 100%; }
 button {
   flex: 1;
-  min-height: 48px;
-  padding: 10px 12px;
-  border: 1px solid #4a4a3c;
-  border-radius: 12px;
-  background: #26281f;
-  color: var(--claro);
-  font: inherit;
-  font-size: .95rem;
+  min-height: 52px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--boton);
+  color: var(--hueso);
+  font: 500 .95rem/1.25 Spectral, Georgia, serif;
   cursor: pointer;
+  transition: background .15s, color .15s;
 }
-button:focus-visible { outline: 3px solid var(--oxido); outline-offset: 2px; }
-@media (hover: hover) { button:hover { background: #33362a; } }
-#btn-izq::before { content: '← '; color: var(--gris); }
-#btn-der::after { content: ' →'; color: var(--gris); }
+button.on { background: var(--luz); color: #1a0d02; }
+button:focus-visible { outline: 3px solid var(--luz); outline-offset: 2px; }
+@media (hover: hover) { button:hover { background: #2a1d12; } button.on:hover { background: var(--luz); } }
 
-footer { margin-top: 12px; font-size: .85rem; color: var(--gris); }
+footer { margin-top: 10px; font-size: .9rem; font-style: italic; color: var(--gris); }
 
-#muerte { justify-content: center; text-align: center; gap: 8px; }
-.calavera { font-size: 72px; margin: 0; }
-#muerte h1 { color: var(--oxido); margin: 0; }
-#muerte-texto { font-size: 1.15rem; line-height: 1.5; }
-#muerte-dias { color: var(--gris); }
-#btn-reiniciar { flex: 0; padding: 14px 24px; margin-top: 16px; }
+/* Muerte: el fuego se apaga */
+#juego.apagando { animation: apagar 1.2s ease-in forwards; }
+@keyframes apagar { 30% { filter: brightness(1.25); } 100% { filter: brightness(0); } }
+
+#muerte { justify-content: center; text-align: center; gap: 6px; }
+.humo { width: 64px; height: 96px; color: #3b332d; }
+#muerte h1 { font: 2rem/1.05 'Rubik Dirt', sans-serif; color: var(--brasa); margin: 8px 0 0; }
+#muerte-texto { font-size: 1.15rem; line-height: 1.5; max-width: 30ch; }
+#muerte-dias { color: var(--gris); font-style: italic; }
+#btn-reiniciar { flex: 0; padding: 14px 24px; margin-top: 16px; background: var(--luz); color: #1a0d02; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, #juego.apagando { transition: none !important; animation: none !important; }
 }

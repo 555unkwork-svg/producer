@@ -1,6 +1,7 @@
 // shortcut: caché manual por versión; sube VERSION cada vez que cambie cualquier archivo, o los jugadores verán la versión vieja.
-const VERSION = 'v2';
-const ARCHIVOS = ['./', 'index.html', 'style.css', 'game.js', 'engine.js', 'cards.json', 'manifest.json',
+const VERSION = 'v3';
+const ARCHIVOS = ['./', 'index.html', 'style.css', 'game.js', 'engine.js', 'cards.json', 'siluetas.js', 'manifest.json',
+  'fonts/rubik-dirt.woff2', 'fonts/spectral.woff2', 'fonts/spectral-italic.woff2',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

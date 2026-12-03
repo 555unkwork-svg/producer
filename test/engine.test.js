@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RECURSOS, nuevaPartida, siguienteCarta, elegir } from '../engine.js';
+import { escenaDe } from '../siluetas.js';
 
 const cartas = JSON.parse(readFileSync(new URL('../cards.json', import.meta.url)));
 const ids = new Set(cartas.map((c) => c.id));
@@ -36,4 +37,8 @@ test('partidas al azar terminan sin errores', () => {
   }
   largos.sort((a, b) => a - b);
   console.log('días (al azar) mediana:', largos[1000], 'p90:', largos[1800]);
+});
+
+test('todas las cartas tienen escena', () => {
+  for (const c of cartas) assert.ok(escenaDe(c)?.cerca, `sin escena: ${c.id}`);
 });
