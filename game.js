@@ -11,13 +11,17 @@ const el = { carta: $('carta'), opcion: $('opcion'), emoji: $('emoji'), texto: $
 const cartas = await (await fetch('cards.json')).json();
 const porId = Object.fromEntries(cartas.map((c) => [c.id, c]));
 
+// El almacenamiento puede no existir o lanzar (iframes aislados, modo privado): el juego sigue sin guardar.
+const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const escribir = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
 let s;
-try { s = JSON.parse(localStorage.getItem(CLAVE)); } catch { s = null; }
+try { s = JSON.parse(leer(CLAVE)); } catch { s = null; }
 if (!s || s.fin) s = nuevaPartida();
-let record = +localStorage.getItem(CLAVE_RECORD) || 0;
+let record = +leer(CLAVE_RECORD) || 0;
 let ocupado = false;
 
-const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(s));
+const guardar = () => escribir(CLAVE, JSON.stringify(s));
 const carta = () => porId[s.actual];
 
 function pintarBarras(previo) {
@@ -83,7 +87,7 @@ function decidir(lado) {
 
 function morir() {
   const dias = s.dia;
-  if (dias > record) localStorage.setItem(CLAVE_RECORD, (record = dias));
+  if (dias > record) escribir(CLAVE_RECORD, (record = dias));
   $('muerte-texto').textContent = s.fin;
   $('muerte-dias').textContent = `Sobreviviste ${dias} días. Récord: ${record}.`;
   el.juego.hidden = true;
@@ -137,4 +141,4 @@ document.addEventListener('keydown', (e) => {
 
 pintar();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
