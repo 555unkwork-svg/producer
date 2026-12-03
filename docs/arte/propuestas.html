@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuestas de estilo — Último Refugio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;700&family=Bebas+Neue&family=Oswald:wght@400;600&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Rubik+Mono+One&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+  body { margin: 0; padding: 32px; background: #111; font-family: system-ui, sans-serif; color: #ddd; }
+  h1 { margin: 0 0 4px; font-weight: 600; font-size: 22px; }
+  .sub { margin: 0 0 24px; color: #888; font-size: 14px; }
+  .fila { display: flex; gap: 28px; flex-wrap: wrap; }
+  .op { width: 340px; }
+  .op h2 { font-size: 16px; margin: 12px 0 4px; }
+  .op p.d { font-size: 13px; color: #999; margin: 0; line-height: 1.45; }
+  .tel { width: 340px; height: 640px; border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 20px; box-sizing: border-box; }
+  .barras { display: flex; justify-content: space-around; width: 100%; }
+  .b { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .b svg { width: 26px; height: 26px; }
+  .lv { width: 8px; height: 38px; position: relative; }
+  .lv i { position: absolute; bottom: 0; left: 0; right: 0; }
+  .txt { text-align: center; margin: 16px 0 12px; min-height: 64px; display: flex; align-items: center; }
+  .carta { width: 220px; height: 280px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .carta svg.fig { width: 170px; height: 190px; }
+  .nom { margin: 12px 0 10px; }
+  .bt { display: flex; gap: 10px; width: 100%; margin-top: auto; }
+  .bt span { flex: 1; text-align: center; padding: 10px 6px; }
+
+  /* ---------- 1. Diario del superviviente ---------- */
+  .diario { background: #2b2720; }
+  .diario::before { content: ''; position: absolute; inset: 0; background:
+      radial-gradient(circle at 88% 90%, rgba(120,80,30,.3) 0 30px, transparent 32px),
+      repeating-linear-gradient(#e9e0c9 0 27px, #b9c4d0 27px 28px); opacity: .97; }
+  .diario > * { position: relative; }
+  .diario .barras { font-family: Caveat; color: #2a3550; }
+  .diario .lv { border: 1.5px solid #2a3550; border-radius: 2px; }
+  .diario .lv i { background: repeating-linear-gradient(45deg, #2a3550 0 2px, transparent 2px 5px); }
+  .diario .txt { font-family: 'Special Elite'; color: #2a2620; font-size: 15.5px; line-height: 1.45; }
+  .diario .carta { background: #f6f1e3; box-shadow: 2px 4px 10px rgba(0,0,0,.35); transform: rotate(-2deg); padding: 12px 12px 40px; box-sizing: border-box; }
+  .diario .carta::before, .diario .carta::after { content: ''; position: absolute; width: 70px; height: 22px; background: rgba(230,215,160,.75); top: -10px; }
+  .diario .carta::before { left: -14px; transform: rotate(-30deg); }
+  .diario .carta::after { right: -14px; transform: rotate(28deg); }
+  .diario .carta .foto { width: 100%; height: 100%; background: #d8d0bb; display: flex; align-items: center; justify-content: center; }
+  .diario .nota { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-family: Caveat; font-size: 22px; color: #2a3550; }
+  .diario .nom { font-family: Caveat; font-size: 24px; color: #8a2b1d; }
+  .diario .bt span { font-family: Caveat; font-size: 21px; color: #2a3550; border-bottom: 2px solid #2a3550; }
+
+  /* ---------- 2. Cartel de propaganda ---------- */
+  .cartel { background: #efe3c8; color: #1a1712; }
+  .cartel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(#1a1712 1px, transparent 1.4px) 0 0 / 7px 7px; opacity: .12; }
+  .cartel > * { position: relative; }
+  .cartel .lv { background: #1a1712; }
+  .cartel .lv i { background: #c2412d; }
+  .cartel .txt { font-family: Oswald; font-weight: 400; font-size: 17px; line-height: 1.3; text-transform: uppercase; letter-spacing: .02em; }
+  .cartel .carta { background: #c2412d; overflow: hidden; border: 4px solid #1a1712; }
+  .cartel .carta::before { content: ''; position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg at 50% 60%, #d9573f 0 8deg, transparent 8deg 20deg); }
+  .cartel .carta::after { content: ''; position: absolute; inset: 0; background: radial-gradient(#1a1712 1.2px, transparent 1.6px) 0 0 / 6px 6px; opacity: .25; }
+  .cartel .carta svg { position: relative; z-index: 1; }
+  .cartel .nom { font-family: 'Bebas Neue'; font-size: 34px; letter-spacing: .04em; margin: 10px 0 6px; }
+  .cartel .bt span { font-family: 'Bebas Neue'; font-size: 22px; letter-spacing: .05em; background: #1a1712; color: #efe3c8; }
+  .cartel .bt span + span { background: #c2412d; }
+
+  /* ---------- 3. Grabado ---------- */
+  .grabado { background: #0f0e0c; color: #e6dcc6; }
+  .grabado .lv { border: 1px solid #e6dcc6; }
+  .grabado .lv i { background: repeating-linear-gradient(0deg, #e6dcc6 0 1.5px, transparent 1.5px 3.5px); }
+  .grabado .txt { font-family: 'IM Fell English'; font-style: italic; font-size: 18px; line-height: 1.35; }
+  .grabado .carta { background: #e6dcc6; border: 1px solid #e6dcc6; outline: 6px solid #0f0e0c; outline-offset: -12px; box-shadow: 0 0 0 1px #e6dcc6; }
+  .grabado .carta .marco { position: absolute; inset: 14px; border: 1px solid #0f0e0c; }
+  .grabado .nom { font-family: 'IM Fell English SC'; font-size: 24px; letter-spacing: .08em; }
+  .grabado .bt span { font-family: 'IM Fell English SC'; font-size: 17px; border-top: 1px solid #e6dcc6; border-bottom: 1px solid #e6dcc6; }
+
+  /* ---------- 4. Fanzine fotocopia ---------- */
+  .zine { background: #d6d6d0; color: #111; }
+  .zine::before { content: ''; position: absolute; inset: 0; filter: url(#ruido); background: #000; opacity: .18; mix-blend-mode: multiply; }
+  .zine > * { position: relative; }
+  .zine .lv { background: #111; }
+  .zine .lv i { background: #c8ff1a; }
+  .zine .txt { font-family: 'Courier Prime'; font-weight: 700; font-size: 15px; line-height: 1.4; background: #fff; padding: 8px 10px; transform: rotate(.8deg); box-shadow: 3px 3px 0 #111; }
+  .zine .carta { background: #f4f4ef; border: 3px solid #111; transform: rotate(-1.5deg); }
+  .zine .carta::after { content: '¡NO ABRIR!'; position: absolute; top: 14px; right: -16px; font-family: 'Rubik Mono One'; font-size: 13px; background: #c8ff1a; padding: 3px 8px; transform: rotate(12deg); border: 2px solid #111; }
+  .zine .nom { font-family: 'Rubik Mono One'; font-size: 17px; }
+  .zine .nom b { display: inline-block; padding: 1px 4px; margin: 0 1px; background: #111; color: #d6d6d0; }
+  .zine .nom b:nth-child(2n) { background: #fff; color: #111; border: 2px solid #111; transform: rotate(-4deg); }
+  .zine .nom b:nth-child(3n) { background: #c8ff1a; color: #111; transform: rotate(3deg); }
+  .zine .bt span { font-family: 'Rubik Mono One'; font-size: 12px; border: 2px solid #111; background: #fff; box-shadow: 3px 3px 0 #111; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.5"/></filter>
+    <pattern id="tramaH" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="5" height="2.2" fill="#0f0e0c"/></pattern>
+    <pattern id="tramaH2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="4" height="1.2" fill="#0f0e0c"/></pattern>
+    <!-- El desconocido de la manga bajada: busto con capucha -->
+    <symbol id="fig" viewBox="0 0 200 220">
+      <path d="M100 22c-34 0-56 26-58 60-2 22 6 40 20 52l-6 16C24 158 6 182 2 220h196c-4-38-22-62-54-70l-6-16c14-12 22-30 20-52-2-34-24-60-58-60z"/>
+    </symbol>
+    <symbol id="cara" viewBox="0 0 200 220">
+      <path d="M100 50c-22 0-36 18-36 40 0 26 16 44 36 44s36-18 36-44c0-22-14-40-36-40z"/>
+    </symbol>
+    <symbol id="i-lata" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-cor" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 5.5-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-cruz" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<h1>Último Refugio — 4 direcciones de arte</h1>
+<p class="sub">La misma carta («Desconocido») en cuatro estilos. Solo es una maqueta de tono: tipografía, color y textura. Las ilustraciones finales irían en el mismo estilo.</p>
+
+<div class="fila">
+  <!-- 1 -->
+  <div class="op">
+    <div class="tel diario">
+      <div class="barras">
+        <div class="b" style="color:#2a3550"><svg><use href="#i-lata"/></svg><span class="lv"><i style="height:60%"></i></span></div>
+        <div class="b" style="color:#2a3550"><svg><use href="#i-escudo"/></svg><span class="lv"><i style="height:40%"></i></span></div>
+        <div class="b" style="color:#2a3550"><svg><use href="#i-cor"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+        <div class="b" style="color:#2a3550"><svg><use href="#i-cruz"/></svg><span class="lv"><i style="height:30%"></i></span></div>
+      </div>
+      <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+      <div class="carta"><div class="foto">
+        <svg class="fig" viewBox="0 0 200 220" filter="url(#tinta)"><use href="#fig" fill="none" stroke="#2a3550" stroke-width="3"/><use href="#cara" fill="none" stroke="#2a3550" stroke-width="2"/><path d="M80 92l10 3M110 95l10-3M88 118q12 6 24 0M40 180l30 10M150 180l-25 12M60 200l14 2" stroke="#2a3550" stroke-width="2" fill="none"/></svg>
+      </div><div class="nota">¿mordido? ✗</div></div>
+      <div class="nom">— el desconocido</div>
+      <div class="bt"><span>← registrarlo</span><span>dejarlo pasar →</span></div>
+    </div>
+    <h2>1 · Diario del superviviente</h2>
+    <p class="d">Papel de cuaderno, máquina de escribir, bocetos a tinta, polaroids con cinta y anotaciones a mano. El diario es literalmente el «legado» que hereda el siguiente líder.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="op">
+    <div class="tel cartel">
+      <div class="barras">
+        <div class="b"><svg><use href="#i-lata"/></svg><span class="lv"><i style="height:60%"></i></span></div>
+        <div class="b"><svg><use href="#i-escudo"/></svg><span class="lv"><i style="height:40%"></i></span></div>
+        <div class="b"><svg><use href="#i-cor"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+        <div class="b"><svg><use href="#i-cruz"/></svg><span class="lv"><i style="height:30%"></i></span></div>
+      </div>
+      <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+      <div class="carta">
+        <svg class="fig" viewBox="0 0 200 220"><use href="#fig" fill="#1a1712"/><path d="M78 94h16M106 94h16" stroke="#efe3c8" stroke-width="5"/></svg>
+      </div>
+      <div class="nom">EL DESCONOCIDO</div>
+      <div class="bt"><span>REGISTRARLO</span><span>DEJARLO PASAR</span></div>
+    </div>
+    <h2>2 · Cartel de propaganda</h2>
+    <p class="d">Serigrafía a 3 tintas (crema, óxido, negro), siluetas planas, semitono y rayos. Encaja con las leyes y la deriva autoritaria. Muy barato de producir.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="op">
+    <div class="tel grabado">
+      <div class="barras">
+        <div class="b"><svg><use href="#i-lata"/></svg><span class="lv"><i style="height:60%"></i></span></div>
+        <div class="b"><svg><use href="#i-escudo"/></svg><span class="lv"><i style="height:40%"></i></span></div>
+        <div class="b"><svg><use href="#i-cor"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+        <div class="b"><svg><use href="#i-cruz"/></svg><span class="lv"><i style="height:30%"></i></span></div>
+      </div>
+      <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+      <div class="carta"><div class="marco"></div>
+        <svg class="fig" viewBox="0 0 200 220"><use href="#fig" fill="url(#tramaH)"/><use href="#cara" fill="#e6dcc6"/><use href="#cara" fill="url(#tramaH2)" opacity=".55" transform="translate(12 0)"/><circle cx="86" cy="92" r="3" fill="#0f0e0c"/><circle cx="114" cy="92" r="3" fill="#0f0e0c"/></svg>
+      </div>
+      <div class="nom">El Desconocido</div>
+      <div class="bt"><span>Registrarlo</span><span>Dejarlo pasar</span></div>
+    </div>
+    <h2>3 · Grabado</h2>
+    <p class="d">Xilografía en blanco hueso sobre negro, trama de líneas, tipografía antigua. Solemne y opresivo, como un libro de plagas. El humor sale por contraste.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="op">
+    <div class="tel zine">
+      <div class="barras">
+        <div class="b"><svg><use href="#i-lata"/></svg><span class="lv"><i style="height:60%"></i></span></div>
+        <div class="b"><svg><use href="#i-escudo"/></svg><span class="lv"><i style="height:40%"></i></span></div>
+        <div class="b"><svg><use href="#i-cor"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+        <div class="b"><svg><use href="#i-cruz"/></svg><span class="lv"><i style="height:30%"></i></span></div>
+      </div>
+      <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+      <div class="carta">
+        <svg class="fig" viewBox="0 0 200 220"><use href="#fig" fill="#111"/><use href="#cara" fill="#f4f4ef"/><path d="M80 90l12 6M120 90l-12 6M86 120h28" stroke="#111" stroke-width="5"/></svg>
+      </div>
+      <div class="nom"><b>E</b><b>L</b> <b>D</b><b>E</b><b>S</b><b>C</b><b>O</b><b>N</b>…</div>
+      <div class="bt"><span>REGISTRARLO</span><span>DEJARLO PASAR</span></div>
+    </div>
+    <h2>4 · Fanzine fotocopiado</h2>
+    <p class="d">Fotocopia gastada, letras recortadas, cinta y un acento flúor. Punk y con mucho humor negro; los momentos serios pegan más por el contraste.</p>
+  </div>
+</div>
+</body>
+</html>
