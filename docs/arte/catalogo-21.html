@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 estilos de arte</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Almendra+SC&family=Bungee&family=Rubik+Mono+One&family=Rye&family=VT323&display=swap">
+<style>
+/* VOICE: catálogo de trabajo de un director de arte; sobrio para que las miniaturas manden.
+   IDEA: hoja de contactos de una sesión de exploración, cada fotograma una apuesta.
+   PICTURE: 21 miniaturas dibujadas en su propio estilo con la misma carta.
+   COLOUR/TYPE: carbón neutro, texto hueso; Barlow Semi Condensed + Atkinson.
+   LAYOUT: método arriba en dos columnas, rejilla de fichas debajo. */
+:root{color-scheme:dark;--bg:#131316;--ink:#ece9e2;--sub:#b9b5ac;--line:#2b2b31;--acc:#e5a54a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--acc);color:#1a1206}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px);max-width:1500px;margin:0 auto}
+h1{font:700 clamp(30px,4vw,46px)/1.05 'Barlow Semi Condensed',sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 22px/1.2 'Barlow Semi Condensed',sans-serif;margin:0 0 10px}
+.lead{max-width:72ch;color:var(--sub);margin:0 0 28px}
+.metodo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 36px;border-top:1px solid var(--line);padding-top:22px}
+.metodo p,.metodo li{color:var(--sub);font-size:14px}
+.metodo ul{margin:0;padding-left:18px}
+.metodo b{color:var(--ink)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:40px 28px;margin-top:34px}
+.ficha{display:flex;flex-direction:column;gap:12px}
+.ficha canvas{width:100%;height:auto;aspect-ratio:5/7;border-radius:12px;background:#000;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.ficha h3{font:600 19px/1.15 'Barlow Semi Condensed',sans-serif;margin:0 0 2px}
+.ficha .n{color:var(--acc);margin-right:6px}
+.ficha .ins{font-size:12.5px;color:var(--acc);margin:0 0 6px}
+.ficha p{margin:0 0 6px;font-size:13.5px;color:var(--sub)}
+.ficha p b{color:var(--ink);font-weight:700}
+.notas{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12px;color:var(--sub);margin-top:6px}
+.puntos{letter-spacing:2px;color:var(--acc);white-space:nowrap}
+.retro{display:inline-block;font-size:11.5px;border:1px solid #5a4a33;color:#e5c38a;padding:0 6px;border-radius:4px;margin-left:4px}
+details{font-size:12.5px;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink)}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-size:12px;color:#d8d2c4;overflow-wrap:anywhere}
+.pie{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:13.5px;max-width:80ch}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Último Refugio: 21 estilos nuevos para elegir</h1>
+  <p class="lead">Todas usan la misma carta (el desconocido que pide entrar) para que se puedan comparar. Ninguna repite las rondas anteriores. Cada miniatura está dibujada en su propio estilo; son bocetos de tono, no arte final.</p>
+
+  <section class="metodo" aria-label="Cómo se hizo">
+    <div>
+      <h2>Cómo se hace bien este trabajo</h2>
+      <ul>
+        <li><b>Pilares antes que estilos.</b> Los estudios fijan primero qué debe sentir el jugador; aquí: miedo, personajes con personalidad, aire de cine y que parezca un juego.</li>
+        <li><b>Explorar mucho, luego cerrar.</b> Tablero de referencias, exploración amplia, unas pocas piezas de referencia y, al final, una biblia de arte que no se mueve.</li>
+        <li><b>Decir también lo que no queremos</b>: papel, retro plano, interfaz genérica de zombis.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Cómo puntúo cada estilo</h2>
+      <ul>
+        <li><b>Miedo, personalidad y cine:</b> los tres pilares que pediste.</li>
+        <li><b>Miniatura:</b> la silueta y el color deben leerse a 32 px, el tamaño de un icono o de una captura en redes.</li>
+        <li><b>IA:</b> qué tan fácil es que una IA lo repita igual en 100 personajes. Un solo estilo, instrucción corta e imágenes de referencia por personaje.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Qué te pido</h2>
+      <p>Marca <b>3 o 4 favoritas</b> (por número). De esas haré la pantalla completa del juego, en dos momentos (una carta normal y una noche de horda), y la prueba de miniatura.</p>
+      <p>Las que llevan <span class="retro">retro</span> tienen aire de época; las dejo porque son de lo más característico del género, pero sé que lo retro no te convenció.</p>
+    </div>
+  </section>
+
+  <section class="rejilla" id="rejilla" aria-label="Estilos"></section>
+
+  <p class="pie">Investigación: procesos de dirección de arte (Game Developer, The Rookies, Room8), lenguaje de formas y legibilidad de siluetas (80.lv, RocketBrush), coherencia de arte generado por IA (Runway, Makko, Seeles) y estilos de juegos de terror y supervivencia (GamesRadar, PC Gamer, Creative Bloq). Inspirarse en una técnica no es copiar un juego: personajes, textos y composición son propios.</p>
+</main>
+
+<script>
+{
+const OPS = [
+ {id:'sombras', t:'Teatro de sombras', ins:'Técnica de silueta de Limbo e Inside', idea:'Todo es silueta negra contra una tela iluminada. Los personajes se reconocen solo por su forma; lo que no se ve da más miedo.', firma:'Al deslizar, la luz se mueve y la sombra del visitante crece sobre la pared.', riesgo:'Los rostros no se ven: la personalidad recae entera en la silueta.', p:[3,2,3,3,3], ia:'black silhouette shadow puppet against warm backlit fabric screen, single character, strong recognisable outline, no interior detail'},
+ {id:'tinta', t:'Tinta y sangre', ins:'Novela gráfica negra de alto contraste', idea:'Blanco y negro puro, sombras macizas y un único color: el rojo de la sangre. Cada carta es una viñeta de cómic adulto.', firma:'La opción elegida se estampa como un globo de diálogo; morir es una página entera en negro y rojo.', riesgo:'El cómic zombi en blanco y negro es muy conocido; el rojo debe usarse con disciplina.', p:[3,3,3,3,3], ia:'high contrast black and white comic ink illustration, solid black shadows, only accent colour blood red, single character close-up'},
+ {id:'manga', t:'Manga de terror', ins:'Tramas y líneas de tensión del manga de horror', idea:'Línea fina obsesiva, tramas de puntos y líneas de tensión que rodean al personaje. El miedo está en los detalles que no deberían estar ahí.', firma:'Al decidir, la viñeta se llena de líneas de impacto; los momentos de humor cambian a dibujo exagerado.', riesgo:'Mucho detalle fino: hay que vigilar que se lea en pantallas pequeñas.', p:[3,3,2,2,3], ia:'horror manga ink illustration, fine obsessive linework, screentone dots, tension lines around character, black and white'},
+ {id:'gotico', t:'Gótico de trazo grueso', ins:'Darkest Dungeon: contorno pesado y sombras de tinta', idea:'Contorno negro muy grueso, colores apagados y media cara siempre en sombra. Personajes como cartas de un mazo maldito.', firma:'La sombra avanza sobre el rostro a medida que baja la moral.', riesgo:'Recuerda claramente a un juego famoso; habría que alejarse en paleta y formas.', p:[3,3,2,3,3], ia:'gothic painted character portrait, very heavy black ink outlines, muted desaturated colours, half face in deep shadow, dark fantasy'},
+ {id:'plastilina', t:'Plastilina stop-motion', ins:'Juegos y cine de animación con muñecos', idea:'Zombis y supervivientes de plastilina, con huellas de dedos y luz de estudio. El humor negro sale solo; el gore en plastilina incomoda.', firma:'La carta se aplasta y se deforma al deslizarla, como plastilina.', riesgo:'Puede leerse como algo infantil si la iluminación no es dura.', p:[2,3,3,3,3], ia:'claymation stop motion character, plasticine with fingerprints, studio lighting, slightly grotesque, single character'},
+ {id:'diorama', t:'Diorama de miniaturas', ins:'Figuras pintadas de juego de mesa', idea:'Cada carta es una miniatura pintada a mano sobre su peana, fotografiada con poca profundidad de campo. El refugio entero es una maqueta.', firma:'Al deslizar, la figura gira sobre la peana; al morir, una mano la retira del tablero.', riesgo:'Más distante que aterrador: funciona mejor como juego que como terror.', p:[2,3,3,3,2], ia:'hand painted tabletop miniature figure on round base, tilt shift photography, shallow depth of field, single character'},
+ {id:'marionetas', t:'Marionetas de madera', ins:'Juguetes siniestros de Little Nightmares y teatro de títeres', idea:'Personajes tallados en madera, con articulaciones e hilos visibles, en un escenario con telón. ¿Quién mueve los hilos?', firma:'Al decidir, los hilos tiran del personaje hacia un lado; en la muerte, se cortan.', riesgo:'Los hilos y las articulaciones complican cada ilustración.', p:[3,3,3,2,2], ia:'carved wooden marionette puppet with visible strings and joints, small theatre stage with red curtain, eerie lighting'},
+ {id:'cuento', t:'Cuento macabro', ins:'Don\'t Starve y los libros ilustrados oscuros', idea:'Acuarela sucia y línea rasgada, proporciones exageradas: cabezas grandes, cuerpos flacos. Tierno y perturbador a la vez, ideal para el humor negro.', firma:'Las manchas de acuarela se extienden cuando algo sale mal.', riesgo:'Puede sentirse como de otro género (cuento) si no hay suficiente horror.', p:[2,3,2,3,3], ia:'dark storybook illustration, scratchy ink line, dirty watercolour washes, exaggerated proportions, creepy and whimsical'},
+ {id:'lineaclara', t:'Línea clara a pleno sol', ins:'Sable y el cómic europeo', idea:'Contorno limpio y uniforme, colores planos y luminosos: el apocalipsis a pleno sol. El terror resalta precisamente porque todo es bonito.', firma:'El cielo cambia de color con los días; la horda se ve venir en el horizonte.', riesgo:'Lo menos aterrador a primera vista; el contraste es la apuesta.', p:[1,3,2,3,3], ia:'ligne claire comic illustration, clean uniform black outline, flat bright colours, sunny daylight, single character'},
+ {id:'termica', t:'Cámara térmica', ins:'Visión nocturna de los juegos de terror en primera persona', idea:'Todo se ve con cámara térmica: los vivos brillan en naranja y los muertos son fríos y azules. La infección se ve como temperatura.', firma:'Si alguien miente sobre una mordida, su brazo se va enfriando carta a carta.', riesgo:'Los rostros pierden detalle; la personalidad depende de la silueta y el texto.', p:[3,2,3,3,3], ia:'thermal camera image, ironbow false colour palette, warm body orange and yellow, cold background blue, single person'},
+ {id:'rayosx', t:'Radiografía', ins:'Terror médico; el arco de la Dra. Inés', idea:'Cada visitante aparece como una radiografía sobre una caja de luz: huesos, objetos escondidos y mordidas que brillan.', firma:'Se puede ver lo que esconden en los bolsillos; deslizar es pasar la placa.', riesgo:'Personajes poco reconocibles; mejor como capa de un estilo que como estilo entero.', p:[3,2,2,2,3], ia:'x-ray radiograph on lightbox, glowing blue white bones, hidden objects visible, single human figure'},
+ {id:'tarot', t:'Tarot del fin del mundo', ins:'Cartas-objeto de Inscryption y Cultist Simulator', idea:'Cada personaje es un arcano pintado con marco dorado y número romano: El Desconocido, La Horda, El Sargento. Muy de juego de cartas.', firma:'Al morir, la carta del líder se da la vuelta y pasa al mazo del legado.', riesgo:'Marco dorado y mística pueden volverse fantasía genérica.', p:[2,3,2,3,3], ia:'painted tarot card, ornate gold frame, roman numeral, title banner, single character, apocalyptic symbolism'},
+ {id:'serieb', t:'Póster de serie B', ins:'Cartel pintado de cine de zombis de los 70 y 80', idea:'Cada carta es un cartel de película pintado, colores chillones y una frase gancho. Humor negro de serie, sangre de pega, mucha personalidad.', firma:'Cada decisión tiene su frase: «¡No le dejes entrar!».', riesgo:'Es retro y un poco paródico; el drama serio pierde peso.', retro:true, p:[2,3,3,3,3], ia:'1970s painted horror movie poster, lurid saturated colours, dramatic lighting, bold tagline, single character'},
+ {id:'vinilo', t:'Muñecos de vinilo', ins:'Juguetes de colección en blíster', idea:'Cada personaje es un muñeco coleccionable dentro de su blíster: cabeza grande, plástico brillante, accesorio incluido.', firma:'Los muertos salen del blíster; las cartas raras se llaman «edición limitada».', riesgo:'Muy poco miedo; puramente humor y coleccionismo.', p:[1,3,1,3,3], ia:'vinyl collectible toy figure in plastic blister packaging, glossy plastic, big head, single character, product photo'},
+ {id:'tatuaje', t:'Tatuaje tradicional', ins:'Láminas de tatuaje clásico', idea:'Contorno negro grueso, rojo, verde y amarillo planos, cintas con el nombre. Cada personaje parece un tatuaje que alguien se haría en el apocalipsis.', firma:'Los finales y las muertes se coleccionan como tatuajes en el brazo del líder.', riesgo:'Muy decorativo; el terror queda simbólico más que real.', p:[2,3,1,3,3], ia:'traditional tattoo flash illustration, bold black outlines, flat red green yellow, ribbon banner with name, single character'},
+ {id:'stencil', t:'Esténcil y grafiti', ins:'Mensajes de supervivientes en las paredes', idea:'Los personajes son plantillas pintadas con espray en los muros de la ciudad, con avisos y tachones de otros supervivientes.', firma:'Las decisiones quedan pintadas en la pared; otros grupos las tachan.', riesgo:'Tiende a lo urbano y gamberro; hay que mantener el miedo.', p:[2,2,2,3,3], ia:'spray paint stencil art on concrete wall, overspray, drips, survivor graffiti, single character'},
+ {id:'holo', t:'Carta coleccionable holográfica', ins:'Brillos de los juegos de cartas digitales', idea:'Cada carta es un naipe de colección con marco, efectos y un brillo holográfico que se mueve al inclinar el móvil.', firma:'El brillo sigue el dedo al deslizar; las muertes son cartas especiales.', riesgo:'Lo más «juego» de todos, pero el marco puede tapar la atmósfera.', p:[1,2,2,3,3], ia:'trading card game character art, dramatic painted portrait, inside card frame, holographic foil effect'},
+ {id:'expresionismo', t:'Expresionismo', ins:'Cine mudo expresionista', idea:'Decorados torcidos, sombras imposibles y luz dura. El refugio está inclinado y las sombras no corresponden a quien las proyecta.', firma:'La sombra del visitante revela lo que es en realidad antes que él.', riesgo:'Puede resultar demasiado de autor para algunos jugadores.', p:[3,3,3,2,2], ia:'german expressionist film still, distorted angular set, impossible long shadows, harsh light, sepia green tint'},
+ {id:'vigilancia', t:'Cámara de vigilancia', ins:'Five Nights at Freddy\'s y el metraje encontrado', idea:'Cada visitante se ve por la cámara de la puerta: grano, líneas, hora y número de cámara. Decides sin verle bien la cara.', firma:'La imagen tiene interferencias cuando algo no cuadra; morir es «señal perdida».', riesgo:'Poca personalidad visual de cada personaje; muy de terror, poco de humor.', p:[3,1,3,2,3], ia:'grainy cctv security camera still at night, high angle, scanlines, timestamp overlay, single person at door'},
+ {id:'claroscuro', t:'Claroscuro barroco', ins:'Blasphemous y la pintura tenebrista', idea:'Óleo oscuro con una sola luz lateral: rostros que salen de la negrura, telas rojas, piel cálida. Cada carta parece un cuadro de museo encontrado en el refugio.', firma:'La luz se apaga un poco con cada mala decisión.', riesgo:'Ilustración muy rica: la IA tiene que mantener la calidad en 100 personajes.', p:[3,3,3,2,2], ia:'baroque tenebrism oil painting, single strong side light, figure emerging from black, rich red cloth, single character'},
+ {id:'pixel', t:'Píxel de 1 bit', ins:'Return of the Obra Dinn y Zombie Night Terror', idea:'Solo dos colores y tramado de puntos. Muy reconocible en redes y fácil de mantener coherente.', firma:'La pantalla parpadea y se retrama al decidir; las muertes congelan la imagen.', riesgo:'Es claramente retro.', retro:true, p:[2,2,2,3,3], ia:'1-bit pixel art, ordered dithering, two colours only, single character portrait'},
+];
+const NOM = ['Miedo','Personalidad','Cine','Miniatura','IA'];
+
+/* ---------- figura base ---------- */
+const P = {
+  torso:new Path2D('M14 240C18 196 44 172 78 163h44c34 9 60 33 64 77z'),
+  capucha:new Path2D('M100 30C62 30 44 62 46 100c2 28 12 48 30 62h48c18-14 28-34 30-62 2-38-16-70-54-70z'),
+  cara:new Path2D('M100 64c-20 0-29 20-27 42 2 22 13 38 27 38s25-16 27-38c2-22-7-42-27-42z'),
+  brazo:new Path2D('M56 214c22-15 62-20 98-11l4 18c-34-8-70-4-96 10z'),
+  mano:new Path2D('M140 196c10-4 22 0 24 9s-6 16-16 16-16-6-14-14 2-9 6-11z'),
+  rasgos:new Path2D('M83 101l11 2M117 101l-11 2M89 109h2M110 109h2M100 112v10M92 131c5-3 11-3 16 0'),
+  manoZ:new Path2D('M0 40c-2-14 2-30 6-38 3-4 7-2 7 3l-1 22 4-27c1-5 7-5 7 0l-1 27 4-29c1-5 7-4 7 1l-2 29 5-23c1-4 7-3 6 2l-4 28c4-6 9-9 12-6s-4 12-10 20c-8 12-14 18-24 18-9 0-15-8-16-27z'),
+};
+const W=300, H=420;
+function fig(c,o={}){
+  const s=o.s??1.35, x=o.x??15, y=o.y??96;
+  c.save(); c.translate(x,y); c.scale(s,s);
+  for(const k of ['torso','capucha','cara','brazo','mano']){
+    const f=o[k]??o.fill; if(f){c.fillStyle=f;c.fill(P[k]);}
+    if(o.lw){c.lineWidth=o.lw;c.strokeStyle=o.line??'#000';c.lineJoin='round';c.stroke(P[k]);}
+  }
+  if(o.rasgos!==false){c.lineWidth=o.rw??2.2;c.lineCap='round';c.strokeStyle=o.rc??'#000';c.stroke(P.rasgos);}
+  if(o.sangre){c.fillStyle=o.sangre;c.beginPath();c.arc(110,211,6,0,7);c.fill();}
+  c.restore();
+}
+const lin=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,col])=>g.addColorStop(o,col));return g};
+const rad=(c,x,y,r,st)=>{const g=c.createRadialGradient(x,y,0,x,y,r);st.forEach(([o,col])=>g.addColorStop(o,col));return g};
+const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);
+function ruido(c,a=.08,mono=true){const d=c.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const n=(rnd()-.5)*255*a;p[i]+=n;p[i+1]+=mono?n:(rnd()-.5)*255*a;p[i+2]+=mono?n:(rnd()-.5)*255*a;}c.putImageData(d,0,0)}
+function vineta(c,a=.7){c.fillStyle=rad(c,W/2,H/2,W*.85,[[.45,'rgba(0,0,0,0)'],[1,`rgba(0,0,0,${a})`]]);c.fillRect(0,0,W,H)}
+function patron(dib,w,h){const o=document.createElement('canvas');o.width=w;o.height=h;dib(o.getContext('2d'));return o}
+function texto(c,t,x,y,f,col,al='center'){c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(t,x,y)}
+
+/* ---------- estilos ---------- */
+const D = {
+ sombras(c){c.fillStyle=rad(c,150,190,260,[[0,'#ffd27a'],[.5,'#e08a2a'],[1,'#5a1e08']]);c.fillRect(0,0,W,H);
+   c.save();c.globalAlpha=.35;c.transform(1,0,-.5,.35,90,300);fig(c,{fill:'#1a0a02',rasgos:false});c.restore();
+   fig(c,{fill:'#0b0604',rasgos:false});c.fillStyle='#0b0604';c.save();c.translate(240,40);c.rotate(.3);c.scale(1.2,1.2);c.fill(P.manoZ);c.restore();ruido(c,.06)},
+ tinta(c){c.fillStyle='#0a0a0a';c.fillRect(0,0,W,H);
+   fig(c,{fill:'#0a0a0a',cara:'#f4f1ea',mano:'#f4f1ea',lw:3,line:'#f4f1ea',rw:3.4,sangre:'#d1121f'});
+   c.fillStyle='#d1121f';for(let i=0;i<26;i++){c.beginPath();c.arc(170+rnd()*90,330+rnd()*60,rnd()*4+1,0,7);c.fill()}},
+ manga(c){c.fillStyle='#f7f6f2';c.fillRect(0,0,W,H);c.strokeStyle='#111';c.lineWidth=.8;
+   for(let i=0;i<90;i++){const a=rnd()*Math.PI*2,r0=150+rnd()*40;c.beginPath();c.moveTo(150+Math.cos(a)*r0,220+Math.sin(a)*r0);c.lineTo(150+Math.cos(a)*400,220+Math.sin(a)*400);c.stroke()}
+   const tr=c.createPattern(patron(o=>{o.fillStyle='#111';o.beginPath();o.arc(2,2,1.1,0,7);o.fill()},4,4),'repeat');
+   const ha=c.createPattern(patron(o=>{o.strokeStyle='#111';o.lineWidth=.9;o.beginPath();o.moveTo(0,6);o.lineTo(6,0);o.stroke()},6,6),'repeat');
+   fig(c,{capucha:tr,torso:ha,brazo:ha,cara:'#fff',mano:'#fff',lw:2.2,line:'#111',rw:2.6})},
+ gotico(c){c.fillStyle=rad(c,150,200,260,[[0,'#4a4234'],[1,'#120f0b']]);c.fillRect(0,0,W,H);
+   fig(c,{capucha:'#4e5446',torso:'#3b3f35',brazo:'#3b3f35',cara:'#c9b393',mano:'#c9b393',lw:5,line:'#0a0806',rw:3,sangre:'#7c1616'});
+   c.save();c.translate(15,96);c.scale(1.35,1.35);c.clip(P.cara);c.fillStyle='rgba(10,8,6,.75)';c.fillRect(100,60,40,90);c.restore();vineta(c,.8);ruido(c,.05)},
+ plastilina(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#7cc3bd'],[.7,'#5aa39c'],[1,'#3e7f78']]);c.fillRect(0,0,W,H);
+   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(150,412,120,16,0,0,7);c.fill();
+   c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14;c.shadowOffsetY=6;fig(c,{capucha:'#5f9b3b',torso:'#4e8530',brazo:'#4e8530',cara:'#f3b98d',mano:'#f3b98d',rasgos:false,sangre:'#c41d2a'});c.shadowColor='transparent';
+   c.fillStyle=rad(c,120,140,120,[[0,'rgba(255,255,255,.4)'],[1,'rgba(255,255,255,0)']]);c.fillRect(0,0,W,H);
+   [[123,240],[156,240]].forEach(([x,y])=>{c.fillStyle='#fff';c.beginPath();c.arc(x,y,10,0,7);c.fill();c.fillStyle='#111';c.beginPath();c.arc(x+3,y+2,4.5,0,7);c.fill()});
+   c.strokeStyle='#5a2a1a';c.lineWidth=3;c.beginPath();c.moveTo(126,277);c.quadraticCurveTo(140,270,156,279);c.stroke();ruido(c,.05)},
+ diorama(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#2b3a2c'],[1,'#10160f']]);c.fillRect(0,0,W,H);
+   c.fillStyle='#4a6a3a';c.beginPath();c.ellipse(150,370,150,40,0,0,7);c.fill();
+   c.fillStyle='#161616';c.beginPath();c.ellipse(150,372,72,16,0,0,7);c.fill();c.fillStyle='#2b2b2b';c.beginPath();c.ellipse(150,366,72,16,0,0,7);c.fill();
+   fig(c,{s:.9,x:60,y:150,capucha:'#6b5a3a',torso:'#56482e',brazo:'#56482e',cara:'#e6c19a',mano:'#e6c19a',lw:1.2,line:'#2a2014',rw:1.6,sangre:'#a3141e'});
+   const cp=document.createElement('canvas');cp.width=W;cp.height=H;cp.getContext('2d').drawImage(c.canvas,0,0);
+   c.save();c.filter='blur(4px)';c.beginPath();c.rect(0,0,W,120);c.rect(0,390,W,30);c.clip();c.drawImage(cp,0,0);c.restore()},
+ marionetas(c){c.fillStyle='#120708';c.fillRect(0,0,W,H);c.fillStyle=rad(c,150,240,200,[[0,'#5a3b22'],[1,'#120708']]);c.fillRect(0,0,W,H);
+   [[0,1],[W,-1]].forEach(([x0,d])=>{for(let i=0;i<5;i++){c.fillStyle=lin(c,x0+d*i*12,0,x0+d*(i*12+12),0,[[0,'#5e0b16'],[.5,'#a31a2a'],[1,'#5e0b16']]);c.fillRect(d>0?x0+i*12:x0-(i+1)*12,0,12,H)}});
+   c.fillStyle='#6b4423';c.fillRect(0,388,W,32);
+   c.strokeStyle='rgba(230,220,200,.6)';c.lineWidth=.8;[[100,150],[200,150],[210,350],[80,340]].forEach(([x,y])=>{c.beginPath();c.moveTo(x,0);c.lineTo(x,y);c.stroke()});
+   fig(c,{capucha:'#8a5a33',torso:'#7a4e2b',brazo:'#9a6a3e',cara:'#d29a62',mano:'#d29a62',lw:1.4,line:'#3a2010',rw:2.2});
+   c.fillStyle='#3a2010';[[120,325],[195,325]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,4,0,7);c.fill()});vineta(c,.6)},
+ cuento(c){c.fillStyle='#3b3550';c.fillRect(0,0,W,H);
+   for(let i=0;i<14;i++){c.fillStyle=`hsla(${250+rnd()*60},30%,${30+rnd()*25}%,.35)`;c.beginPath();c.arc(rnd()*W,rnd()*H,40+rnd()*80,0,7);c.fill()}
+   c.save();c.translate(150,240);c.scale(.82,1.12);c.translate(-150,-240);
+   fig(c,{capucha:'rgba(120,150,110,.85)',torso:'rgba(90,110,85,.85)',brazo:'rgba(90,110,85,.85)',cara:'rgba(235,215,190,.95)',mano:'rgba(235,215,190,.95)',rasgos:false});
+   for(let k=0;k<3;k++){c.save();c.translate((rnd()-.5)*3,(rnd()-.5)*3);fig(c,{lw:1.1,line:'#14101c',rw:1.8,rc:'#14101c'});c.restore()}
+   c.restore();ruido(c,.07)},
+ lineaclara(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#4fb3ea'],[.7,'#a7dcf2']]);c.fillRect(0,0,W,H);
+   c.fillStyle='#ffd23a';c.beginPath();c.arc(236,64,26,0,7);c.fill();c.fillStyle='#d9a55a';c.fillRect(0,360,W,60);
+   c.fillStyle='#8aa35a';c.strokeStyle='#111';c.lineWidth=2.4;c.save();c.translate(22,300);c.rotate(-.2);c.fill(P.manoZ);c.stroke(P.manoZ);c.restore();
+   fig(c,{capucha:'#e2473a',torso:'#2c62b0',brazo:'#2c62b0',cara:'#f6d1a5',mano:'#f6d1a5',lw:2.4,line:'#111',rw:2.4,sangre:'#c41d2a'})},
+ termica(c){c.fillStyle='#000';c.fillRect(0,0,W,H);
+   const g=lin(c,0,0,0,H,[[0,'#1a1a1a'],[1,'#2a2a2a']]);c.fillStyle=g;c.fillRect(0,0,W,H);
+   fig(c,{capucha:'#9a9a9a',torso:'#8a8a8a',brazo:'#3a3a3a',cara:'#f2f2f2',mano:'#4a4a4a',rasgos:false});
+   c.fillStyle='#333';c.save();c.translate(238,70);c.rotate(.3);c.fill(P.manoZ);c.restore();
+   c.save();c.filter='blur(3px)';c.drawImage(c.canvas,0,0);c.restore();
+   const d=c.getImageData(0,0,W,H),p=d.data,pal=[[0,0,30],[40,0,90],[130,0,130],[210,40,60],[245,120,20],[255,200,40],[255,255,210]];
+   for(let i=0;i<p.length;i+=4){const v=p[i]/255*(pal.length-1),k=Math.min(pal.length-2,Math.floor(v)),f=v-k;for(let j=0;j<3;j++)p[i+j]=pal[k][j]*(1-f)+pal[k+1][j]*f}
+   c.putImageData(d,0,0);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.2;c.strokeRect(118,150,64,64);texto(c,'36,9°',150,144,'20px VT323','#fff');texto(c,'brazo 22,1°',230,330,'18px VT323','#9fd3ff')},
+ rayosx(c){c.fillStyle='#06121c';c.fillRect(0,0,W,H);c.fillStyle=rad(c,150,210,240,[[0,'#123a55'],[1,'#06121c']]);c.fillRect(0,0,W,H);
+   c.save();c.globalAlpha=.25;fig(c,{fill:'#bfe6ff',rasgos:false});c.restore();
+   c.strokeStyle='rgba(225,245,255,.9)';c.lineWidth=5;c.lineCap='round';c.beginPath();c.ellipse(150,240,26,32,0,0,7);c.stroke();
+   c.lineWidth=4;c.beginPath();c.moveTo(150,276);c.lineTo(150,420);c.stroke();
+   for(let i=0;i<5;i++){c.lineWidth=3;c.beginPath();c.ellipse(150,330+i*17,58-i*3,9,0,Math.PI*.05,Math.PI*.95);c.stroke()}
+   c.lineWidth=4;c.beginPath();c.moveTo(95,385);c.lineTo(205,372);c.stroke();
+   c.fillStyle='rgba(255,60,60,.9)';c.shadowColor='#ff3b3b';c.shadowBlur=16;c.beginPath();c.arc(163,380,7,0,7);c.fill();c.shadowBlur=0;
+   texto(c,'PACIENTE 014',16,24,'18px VT323','#9fd3ff','left')},
+ tarot(c){c.fillStyle='#14110c';c.fillRect(0,0,W,H);c.strokeStyle='#c9a24a';c.lineWidth=4;c.strokeRect(10,10,W-20,H-20);c.lineWidth=1.2;c.strokeRect(20,20,W-40,H-40);
+   c.save();c.beginPath();c.rect(24,48,W-48,H-110);c.clip();c.fillStyle=lin(c,0,48,0,H,[[0,'#0d1e3a'],[1,'#3a1a2a']]);c.fillRect(0,0,W,H);
+   c.fillStyle='#e8dcae';c.beginPath();c.arc(150,110,34,0,7);c.fill();c.fillStyle='#0d1e3a';c.beginPath();c.arc(164,102,30,0,7);c.fill();
+   fig(c,{s:1.15,x:35,y:120,capucha:'#2e4c5a',torso:'#23394a',brazo:'#23394a',cara:'#e4c49a',mano:'#e4c49a',lw:1.6,line:'#0b0b10',rw:2,sangre:'#b0182a'});c.restore();
+   c.strokeStyle='#c9a24a';c.lineWidth=1.2;c.strokeRect(24,48,W-48,H-110);
+   texto(c,'XIII',150,40,'22px "Almendra SC"','#c9a24a');texto(c,'El Desconocido',150,H-30,'24px "Almendra SC"','#e8d6a0')},
+ serieb(c){c.fillStyle=lin(c,0,0,0,H,[[0,'#2b0638'],[.5,'#b0124a'],[1,'#ff7a1a']]);c.fillRect(0,0,W,H);
+   c.fillStyle='rgba(0,0,0,.35)';for(let i=0;i<3;i++){c.save();c.translate(20+i*90,250+i*18);c.rotate(-.3+i*.25);c.scale(1.4,1.4);c.fill(P.manoZ);c.restore()}
+   fig(c,{s:1.5,x:0,y:80,capucha:'#1d3a2a',torso:'#132619',brazo:'#132619',cara:'#f2c08a',mano:'#f2c08a',lw:2,line:'#120408',rw:2.8,sangre:'#ff1f3a'});
+   c.save();c.translate(150,52);c.rotate(-.06);texto(c,'¡NO LE',0,0,'30px Bungee','#ffe14a');texto(c,'DEJES ENTRAR!',0,34,'30px Bungee','#ffe14a');c.restore();ruido(c,.06)},
+ vinilo(c){c.fillStyle='#e43d30';c.fillRect(0,0,W,H);c.fillStyle='#b02a20';c.beginPath();c.ellipse(150,24,22,8,0,0,7);c.fill();
+   texto(c,'SERIE 1 · EL DESCONOCIDO',150,62,'14px "Rubik Mono One"','#fff4d6');
+   c.fillStyle='rgba(255,255,255,.16)';c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;c.beginPath();c.roundRect(40,80,220,320,30);c.fill();c.stroke();
+   c.save();c.translate(150,250);c.scale(.95,.95);c.translate(-150,-250);
+   fig(c,{s:.95,x:55,y:190,capucha:'#3a8a5a',torso:'#2f7a4c',brazo:'#2f7a4c',cara:'#f6caa0',mano:'#f6caa0',rasgos:false,sangre:'#c41d2a'});
+   c.save();c.translate(55,190);c.scale(1.25,1.25);c.translate(-12,-30);c.fillStyle='#3a8a5a';c.fill(P.capucha);c.fillStyle='#f6caa0';c.fill(P.cara);c.fillStyle='#111';c.beginPath();c.arc(90,106,5,0,7);c.arc(110,106,5,0,7);c.fill();c.restore();c.restore();
+   c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.roundRect(58,96,18,200,9);c.fill()},
+ tatuaje(c){c.fillStyle='#efe0c4';c.fillRect(0,0,W,H);
+   fig(c,{capucha:'#2f7d4a',torso:'#c8202c',brazo:'#c8202c',cara:'#f2c230',mano:'#f2c230',lw:4.5,line:'#111',rw:3,sangre:'#111'});
+   c.fillStyle='#c8202c';c.strokeStyle='#111';c.lineWidth=3.5;c.beginPath();c.moveTo(20,350);c.lineTo(280,350);c.lineTo(265,375);c.lineTo(280,400);c.lineTo(20,400);c.lineTo(35,375);c.closePath();c.fill();c.stroke();
+   texto(c,'EL DESCONOCIDO',150,384,'20px Rye','#f7ecd2')},
+ stencil(c){c.fillStyle='#8d8a83';c.fillRect(0,0,W,H);ruido(c,.18);
+   c.strokeStyle='rgba(60,58,54,.35)';c.lineWidth=2;for(let y=0;y<H;y+=36){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+   c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;fig(c,{fill:'#141414',cara:'#8d8a83',mano:'#8d8a83',rasgos:true,rw:3.2});c.shadowBlur=0;
+   c.save();c.translate(30,70);c.rotate(-.08);texto(c,'NO ABRIR',0,0,'38px Bungee','#c0141c','left');c.restore();
+   c.fillStyle='#c0141c';for(let i=0;i<5;i++)c.fillRect(40+i*38,74,3,18+rnd()*30)},
+ holo(c){c.fillStyle=lin(c,0,0,W,H,[[0,'#3a3f4a'],[1,'#15181d']]);c.fillRect(0,0,W,H);c.fillStyle='#c8ccd4';c.fillRect(14,14,W-28,H-28);
+   c.fillStyle='#20242c';c.fillRect(20,20,W-40,34);texto(c,'El Desconocido',30,44,'600 20px "Barlow Semi Condensed"','#f2f2f2','left');texto(c,'★★',270,44,'18px VT323','#ffd34a','right');
+   c.save();c.beginPath();c.rect(22,60,W-44,250);c.clip();c.fillStyle=lin(c,0,60,0,310,[[0,'#1d2b48'],[1,'#41202e']]);c.fillRect(0,0,W,H);
+   fig(c,{s:1.05,x:45,y:110,capucha:'#3e5a48',torso:'#2e4436',brazo:'#2e4436',cara:'#efc8a0',mano:'#efc8a0',lw:1.6,line:'#0b0b10',sangre:'#c41d2a'});c.restore();
+   c.fillStyle='#20242c';c.fillRect(22,318,W-44,80);texto(c,'Dejarlo pasar: moral +5',34,346,'16px "Atkinson Hyperlegible"','#e6e8ee','left');texto(c,'Registrarlo: moral −10',34,374,'16px "Atkinson Hyperlegible"','#e6e8ee','left');
+   c.save();c.globalCompositeOperation='color-dodge';const h=c.createLinearGradient(0,0,W,H);['#ff4fd8','#4fd8ff','#c8ff4f','#ffd84f','#ff4fd8'].forEach((col,i)=>h.addColorStop(i/4,col));c.globalAlpha=.4;c.fillStyle=h;c.fillRect(0,0,W,H);c.restore()},
+ expresionismo(c){c.fillStyle='#b9b08a';c.fillRect(0,0,W,H);
+   c.fillStyle='#4a4632';c.beginPath();c.moveTo(0,0);c.lineTo(120,0);c.lineTo(40,H);c.lineTo(0,H);c.fill();c.beginPath();c.moveTo(W,40);c.lineTo(210,90);c.lineTo(250,H);c.lineTo(W,H);c.fill();
+   c.save();c.globalAlpha=.85;c.transform(1.5,0,-.6,1.4,40,-160);fig(c,{fill:'#1a1810',rasgos:false});c.restore();
+   c.save();c.transform(1,0,.12,1,-20,0);fig(c,{s:1.1,x:70,y:150,capucha:'#2a2a22',torso:'#22221c',brazo:'#22221c',cara:'#e8e2c8',mano:'#e8e2c8',rw:2.8,lw:1.2,line:'#111'});c.restore();
+   c.fillStyle='rgba(60,80,40,.25)';c.fillRect(0,0,W,H);vineta(c,.55);ruido(c,.08)},
+ vigilancia(c){c.fillStyle='#1e2420';c.fillRect(0,0,W,H);c.fillStyle='#2c332e';c.beginPath();c.moveTo(0,300);c.lineTo(W,250);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+   c.fillStyle='#3b443d';c.fillRect(200,40,90,240);
+   c.save();c.transform(.9,0,0,.8,40,110);fig(c,{capucha:'#5b6660',torso:'#4b5650',brazo:'#4b5650',cara:'#9aa59c',mano:'#9aa59c',rasgos:true,rc:'#2c322e',rw:2});c.restore();
+   ruido(c,.22);c.fillStyle='rgba(0,0,0,.18)';for(let y=0;y<H;y+=3)c.fillRect(0,y,W,1);
+   texto(c,'CAM 02  PUERTA',12,24,'20px VT323','#e8f0e8','left');texto(c,'DÍA 14  03:12:44',12,H-12,'20px VT323','#e8f0e8','left');
+   c.fillStyle='#ff2b2b';c.beginPath();c.arc(W-46,18,6,0,7);c.fill();texto(c,'REC',W-12,24,'20px VT323','#e8f0e8','right')},
+ claroscuro(c){c.fillStyle='#070504';c.fillRect(0,0,W,H);
+   fig(c,{capucha:'#7a1418',torso:'#5a0e12',brazo:'#5a0e12',cara:'#e4b083',mano:'#e4b083',rasgos:true,rc:'#3a1a0c',rw:2,sangre:'#2a0505'});
+   c.fillStyle=lin(c,0,0,W,0,[[0,'rgba(0,0,0,0)'],[.45,'rgba(0,0,0,.15)'],[.75,'rgba(0,0,0,.85)'],[1,'rgba(0,0,0,.95)']]);c.fillRect(0,0,W,H);
+   c.fillStyle=rad(c,40,140,200,[[0,'rgba(255,190,110,.35)'],[1,'rgba(255,190,110,0)']]);c.fillRect(0,0,W,H);vineta(c,.85);ruido(c,.05)},
+ pixel(c){const w=100,h=140,o=document.createElement('canvas');o.width=w;o.height=h;const q=o.getContext('2d');q.scale(w/W,h/H);
+   q.fillStyle=rad(q,150,150,260,[[0,'#6a6a6a'],[1,'#0a0a0a']]);q.fillRect(0,0,W,H);fig(q,{capucha:'#2a2a2a',torso:'#1a1a1a',brazo:'#3a3a3a',cara:'#f0f0f0',mano:'#e0e0e0',lw:6,line:'#000',rasgos:true,rw:7});
+   const d=q.getImageData(0,0,w,h),p=d.data,B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,v=p[i]/255,t=(B[y%4][x%4]+.5)/16,on=v>t;p[i]=on?232:26;p[i+1]=on?226:24;p[i+2]=on?208:34}
+   q.putImageData(d,0,0);c.imageSmoothingEnabled=false;c.drawImage(o,0,0,W,H)},
+};
+
+function puntos(n){return '●'.repeat(n)+'○'.repeat(3-n)}
+const rej=document.getElementById('rejilla');
+rej.innerHTML=OPS.map((o,i)=>`<article class="ficha"><canvas width="${W}" height="${H}" id="c-${o.id}" role="img" aria-label="${o.t}"></canvas><div>
+  <h3><span class="n">${i+1}</span>${o.t}${o.retro?'<span class="retro">retro</span>':''}</h3>
+  <p class="ins">${o.ins}</p><p>${o.idea}</p><p><b>Al jugar:</b> ${o.firma}</p><p><b>Riesgo:</b> ${o.riesgo}</p>
+  <div class="notas">${o.p.map((v,k)=>`<span>${NOM[k]}</span><span class="puntos">${puntos(v)}</span>`).join('')}</div></div>
+  <details><summary>Instrucción para la IA</summary><code>${o.ia}</code></details></article>`).join('');
+
+Promise.all(['30px Bungee','20px VT323','14px "Rubik Mono One"','22px "Almendra SC"','20px Rye','600 20px "Barlow Semi Condensed"','16px "Atkinson Hyperlegible"'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>{for(const o of OPS){const cv=document.getElementById('c-'+o.id),c=cv.getContext('2d');try{D[o.id](c)}catch(e){c.fillStyle='#300';c.fillRect(0,0,W,H)}}});
+}
+</script>
+</body>
+</html>
