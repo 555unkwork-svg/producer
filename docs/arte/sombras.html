@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teatro de sombras — Último Refugio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 /* VOICE: función de sombras a la luz del fuego dentro del refugio; seria, con guiños.
    IDEA: una sábana colgada iluminada por detrás; todo lo que existe es una silueta.
    PICTURE: tres pantallas del juego y la prueba de miniatura.
-   COLOUR/TYPE: negro, ámbar de fuego, rojo de horda; Grenze para nombres, Spectral para el texto.
+   COLOUR/TYPE: negro, ámbar de fuego, rojo de horda; Rubik Dirt para títulos y nombres, Spectral para el texto.
    LAYOUT: tres móviles en fila, guía de estilo debajo. */
 :root{color-scheme:dark;--negro:#070504;--luz:#ffb347;--fuego:#e8701e;--horda:#c0201c;--hueso:#f3e6cc;--gris:#a89a86}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#0d0b0a;color:var(--hueso);font:16px/1.55 Spectral,Georgia,serif;overflow-x:clip}
 ::selection{background:var(--luz);color:var(--negro)}
 .band{padding:clamp(28px,4vw,56px) max(4vw,16px);max-width:1280px;margin:0 auto}
-h1{font:700 clamp(32px,4.4vw,48px)/1.05 Grenze,serif;margin:0 0 10px;text-wrap:balance}
+h1{font:400 clamp(30px,4vw,44px)/1.05 "Rubik Dirt",sans-serif;margin:0 0 10px;text-wrap:balance}
 .lead{color:var(--gris);max-width:68ch;margin:0 0 30px}
 .fila{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
 .pie-tel{font-size:14px;color:var(--gris);margin:12px 0 0;max-width:340px}
@@ -29,15 +29,15 @@ h1{font:700 clamp(32px,4.4vw,48px)/1.05 Grenze,serif;margin:0 0 10px;text-wrap:b
 .txt em{color:var(--luz)}
 .sabana{width:272px;height:368px;flex:none;position:relative;border-radius:6px;overflow:hidden}
 .sabana svg{width:100%;height:100%;display:block}
-.nombre{font:700 27px/1 Grenze,serif;color:var(--luz);margin:14px 0 0}
+.nombre{font:400 25px/1 "Rubik Dirt",sans-serif;color:var(--luz);margin:14px 0 0}
 .botones{margin-top:auto;display:flex;gap:10px;width:100%}
 .botones span{flex:1;text-align:center;padding:12px 6px;font:500 15px/1.25 Spectral,serif;background:#16110d;color:var(--hueso);border-radius:4px}
 .botones span.on{background:var(--luz);color:#1a0d02}
-.noche{font:500 13px Grenze,serif;color:var(--gris);margin-top:10px;letter-spacing:.02em}
+.noche{font:italic 400 14px Spectral,serif;color:var(--gris);margin-top:10px;letter-spacing:.02em}
 .horda .nombre{color:#ff6a4a}
 
 .guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:48px;border-top:1px solid #2a2320;padding-top:26px}
-.guia h2{font:700 24px/1.1 Grenze,serif;margin:0 0 10px;color:var(--luz)}
+.guia h2{font:400 22px/1.1 "Rubik Dirt",sans-serif;margin:0 0 10px;color:var(--luz)}
 .guia p,.guia li{color:var(--gris);font-size:15px}
 .guia ul{margin:0;padding-left:18px}
 .guia li{margin-bottom:6px}
@@ -118,7 +118,7 @@ code{font-size:13px;color:#e6d6b8;overflow-wrap:anywhere}
             <use href="#desconocidoSombra" transform="translate(70 60) scale(1.3) skewX(-6)" fill="#1e0b03" opacity=".78"/>
             <use href="#desconocido" transform="translate(30 150)" fill="#070504"/>
             <rect y="0" width="272" height="44" fill="#070504"/>
-            <text x="16" y="29" font-family="Grenze" font-weight="700" font-size="20" fill="#ffb347">Dejarlo pasar →</text>
+            <text x="16" y="29" font-family="Rubik Dirt" font-size="18" fill="#ffb347">Dejarlo pasar →</text>
           </g></svg>
         </div>
         <div class="nombre">El Desconocido</div>
@@ -199,7 +199,7 @@ code{font-size:13px;color:#e6d6b8;overflow-wrap:anywhere}
       <div class="chips">
         <span><i style="background:#070504"></i>Negro</span><span><i style="background:#ffb347"></i>Fuego</span><span><i style="background:#e8701e"></i>Brasa</span><span><i style="background:#c0201c"></i>Horda</span><span><i style="background:#6d9ccf"></i>Frío</span><span><i style="background:#f3e6cc"></i>Hueso</span>
       </div>
-      <p><b>Grenze</b> para los nombres: afilada, a medio camino entre letra gótica y romana. <b>Spectral</b> para el texto de las cartas: legible y con un punto literario.</p>
+      <p><b>Rubik Dirt</b> para títulos y nombres: gruesa y sucia, como pintada con plantilla y espray en una pared del refugio. Nunca por debajo de 18 px. <b>Spectral</b> para el texto de las cartas: legible y con un punto literario.</p>
       <h2 style="margin-top:18px">Instrucción para la IA</h2>
       <p><code>solid black silhouette of [personaje], shadow puppet style, crisp clean outline, one exaggerated identifying feature, full body or bust, plain white background, no interior detail, no text</code></p>
       <p>Se genera la silueta sobre blanco y el juego pone la luz, el color y la tela. Así los 100 personajes salen coherentes aunque la IA varíe.</p>
