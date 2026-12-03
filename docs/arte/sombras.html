@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teatro de sombras — Último Refugio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* VOICE: función de sombras a la luz del fuego dentro del refugio; seria, con guiños.
+   IDEA: una sábana colgada iluminada por detrás; todo lo que existe es una silueta.
+   PICTURE: tres pantallas del juego y la prueba de miniatura.
+   COLOUR/TYPE: negro, ámbar de fuego, rojo de horda; Grenze para nombres, Spectral para el texto.
+   LAYOUT: tres móviles en fila, guía de estilo debajo. */
+:root{color-scheme:dark;--negro:#070504;--luz:#ffb347;--fuego:#e8701e;--horda:#c0201c;--hueso:#f3e6cc;--gris:#a89a86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0b0a;color:var(--hueso);font:16px/1.55 Spectral,Georgia,serif;overflow-x:clip}
+::selection{background:var(--luz);color:var(--negro)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px);max-width:1280px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 Grenze,serif;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--gris);max-width:68ch;margin:0 0 30px}
+.fila{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.pie-tel{font-size:14px;color:var(--gris);margin:12px 0 0;max-width:340px}
+.pie-tel b{color:var(--hueso)}
+
+.tel{width:340px;height:720px;border-radius:34px;background:var(--negro);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:22px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.recursos{display:flex;justify-content:space-around;width:100%}
+.recursos svg{width:46px;height:46px}
+.txt{font-size:18px;line-height:1.38;text-align:center;margin:12px 4px 14px;min-height:76px;display:flex;align-items:center;justify-content:center}
+.txt em{color:var(--luz)}
+.sabana{width:272px;height:368px;flex:none;position:relative;border-radius:6px;overflow:hidden}
+.sabana svg{width:100%;height:100%;display:block}
+.nombre{font:700 27px/1 Grenze,serif;color:var(--luz);margin:14px 0 0}
+.botones{margin-top:auto;display:flex;gap:10px;width:100%}
+.botones span{flex:1;text-align:center;padding:12px 6px;font:500 15px/1.25 Spectral,serif;background:#16110d;color:var(--hueso);border-radius:4px}
+.botones span.on{background:var(--luz);color:#1a0d02}
+.noche{font:500 13px Grenze,serif;color:var(--gris);margin-top:10px;letter-spacing:.02em}
+.horda .nombre{color:#ff6a4a}
+
+.guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:48px;border-top:1px solid #2a2320;padding-top:26px}
+.guia h2{font:700 24px/1.1 Grenze,serif;margin:0 0 10px;color:var(--luz)}
+.guia p,.guia li{color:var(--gris);font-size:15px}
+.guia ul{margin:0;padding-left:18px}
+.guia li{margin-bottom:6px}
+.guia b{color:var(--hueso);font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chips span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gris)}
+.chips i{width:22px;height:22px;border-radius:50%;border:1px solid #3a302a}
+.mini{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.mini figure{margin:0;text-align:center;font-size:12px;color:var(--gris)}
+.mini svg{display:block;margin:0 auto 6px;border-radius:3px}
+code{font-size:13px;color:#e6d6b8;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="luzAmbar" cx="50%" cy="58%" r="70%"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".75" stop-color="#c2520f"/><stop offset="1" stop-color="#3a1404"/></radialGradient>
+  <radialGradient id="luzAmbarIzq" cx="34%" cy="56%" r="72%"><stop offset="0" stop-color="#fff0c8"/><stop offset=".33" stop-color="#ffb347"/><stop offset=".75" stop-color="#b84a0c"/><stop offset="1" stop-color="#2e1003"/></radialGradient>
+  <radialGradient id="luzRoja" cx="50%" cy="78%" r="80%"><stop offset="0" stop-color="#ffb070"/><stop offset=".3" stop-color="#e2451e"/><stop offset=".7" stop-color="#7a0d0a"/><stop offset="1" stop-color="#1a0202"/></radialGradient>
+  <filter id="tela" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+  <filter id="difusa"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <filter id="lejos"><feGaussianBlur stdDeviation="3.5"/></filter>
+  <clipPath id="marco"><rect width="272" height="368" rx="6"/></clipPath>
+
+  <!-- Mano que entra por el borde -->
+  <path id="mano" d="M0 40c-2-14 2-30 6-38 3-4 7-2 7 3l-1 22 4-27c1-5 7-5 7 0l-1 27 4-29c1-5 7-4 7 1l-2 29 5-23c1-4 7-3 6 2l-4 28c4-6 9-9 12-6s-4 12-10 20c-8 12-14 18-24 18-9 0-15-8-16-27z"/>
+
+  <!-- El desconocido: capucha, hombros caídos, mano sujetando el antebrazo -->
+  <g id="desconocido">
+    <path d="M70 24c-26 0-42 22-42 48 0 18 7 32 18 42-22 8-40 26-46 56l-6 60h152l-6-60c-6-30-24-48-46-56 11-10 18-24 18-42 0-26-16-48-42-48z"/>
+    <path d="M52 40L30 4l50 22z"/>
+    <path d="M132 146c18 14 26 30 24 46-12 6-34 6-56 2" fill="none" stroke="#000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Su sombra verdadera: más grande y con el brazo convertido en garra -->
+  <g id="desconocidoSombra">
+    <use href="#desconocido"/>
+    <path d="M134 150c22-10 36-30 44-58" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+    <use href="#mano" transform="translate(160 40) rotate(18) scale(1.2)"/>
+  </g>
+
+  <!-- Kevin: tupé, brazo arriba con el móvil -->
+  <g id="kevin">
+    <path d="M70 52c-4-14 4-26 16-30 6-2 14 0 18 4 4-6 14-6 16 2 4-2 8 2 6 8-2 4-6 6-10 6 6 8 8 18 6 28-2 16-14 28-28 28s-26-12-28-28c-2-6 0-12 4-18z"/>
+    <path d="M44 156c4-28 24-44 52-44s48 16 52 44l8 74H36z"/>
+    <path d="M138 150c10-24 20-60 22-98" fill="none" stroke="#000" stroke-width="15" stroke-linecap="round"/>
+    <rect x="150" y="20" width="22" height="36" rx="4" transform="rotate(10 161 38)"/>
+    <path d="M62 160c-8 20-10 40-6 60" fill="none" stroke="#000" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Caminante: cabeza ladeada, brazos hacia delante -->
+  <g id="caminante">
+    <circle cx="44" cy="22" r="15"/>
+    <path d="M26 44c10-8 30-8 40 0l8 64-10 4 4 70h-12l-10-60-8 60H26l2-70-10-6z"/>
+    <path d="M60 52c18 6 32 14 46 26M30 54c16 10 30 18 48 26" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iconos de recursos como recortes -->
+  <path id="r-comida" d="M14 9c0-3 18-3 18 0v26c0 3-18 3-18 0z"/>
+  <path id="r-defensas" d="M6 38V16l4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6v22z"/>
+  <path id="r-moral" d="M15 22a6 6 0 110-12 6 6 0 010 12zm16 0a6 6 0 110-12 6 6 0 010 12zM4 38c1-8 5-13 11-13s10 5 11 13zm16 0c1-8 5-13 11-13s10 5 11 13z"/>
+  <path id="r-medicina" d="M33 5l8 8-3 3-2-2-17 17-6 1 1-6 17-17-2-2zM9 37l6-6 2 2-6 6z"/>
+</defs>
+</svg>
+
+<main class="band">
+  <h1>Teatro de sombras: el juego entero en este estilo</h1>
+  <p class="lead">Una sábana colgada en el refugio, iluminada por un fuego detrás. Todo lo que existe es una silueta: personajes, objetos e iconos. La luz cuenta cómo va el refugio y la sombra nunca miente.</p>
+
+  <div class="fila">
+    <!-- 1 · Carta seria, a mitad de gesto -->
+    <div>
+      <div class="tel" id="t1">
+        <div class="recursos" data-n="62,38,55,28"></div>
+        <div class="txt"><span>Un hombre pide entrar. Lleva la manga bajada y suda mucho. <em>«Es solo un resfriado».</em></span></div>
+        <div class="sabana" style="transform:translateX(16px) rotate(4deg)">
+          <svg viewBox="0 0 272 368"><g clip-path="url(#marco)">
+            <rect width="272" height="368" fill="url(#luzAmbarIzq)" filter="url(#tela)"/>
+            <use href="#desconocidoSombra" transform="translate(70 60) scale(1.3) skewX(-6)" fill="#1e0b03" opacity=".78"/>
+            <use href="#desconocido" transform="translate(30 150)" fill="#070504"/>
+            <rect y="0" width="272" height="44" fill="#070504"/>
+            <text x="16" y="29" font-family="Grenze" font-weight="700" font-size="20" fill="#ffb347">Dejarlo pasar →</text>
+          </g></svg>
+        </div>
+        <div class="nombre">El Desconocido</div>
+        <div class="botones"><span>Registrarlo</span><span class="on">Dejarlo pasar</span></div>
+        <div class="noche">Noche XIV</div>
+      </div>
+      <p class="pie-tel"><b>La sombra no miente.</b> El hombre parece tranquilo, pero su sombra en la tela tiene una garra donde debería estar su brazo. Al deslizar, la luz se va al lado contrario y la sombra se estira.</p>
+    </div>
+
+    <!-- 2 · Carta de humor -->
+    <div>
+      <div class="tel" id="t2">
+        <div class="recursos" data-n="58,40,64,30"></div>
+        <div class="txt"><span>Voy a hacer un directo desde el tejado. Con flash. <em>Para el algoritmo.</em></span></div>
+        <div class="sabana">
+          <svg viewBox="0 0 272 368"><g clip-path="url(#marco)">
+            <rect width="272" height="368" fill="url(#luzAmbar)" filter="url(#tela)"/>
+            <use href="#kevin" transform="translate(44 134)" fill="#070504"/>
+            <circle cx="205" cy="166" r="16" fill="#fff8e0" opacity=".9"/>
+            <circle cx="205" cy="166" r="40" fill="#fff8e0" opacity=".25" filter="url(#difusa)"/>
+            <g fill="#3a1806" opacity=".6" filter="url(#lejos)">
+              <use href="#caminante" transform="translate(-10 214) scale(.7)"/>
+              <use href="#caminante" transform="translate(214 230) scale(.6)"/>
+            </g>
+          </g></svg>
+        </div>
+        <div class="nombre">Kevin</div>
+        <div class="botones"><span>Prohibido</span><span>Los zombis también son audiencia</span></div>
+        <div class="noche">Noche XV</div>
+      </div>
+      <p class="pie-tel"><b>El humor vive en la forma.</b> Kevin es reconocible solo por el tupé y el brazo en alto. El flash del móvil es el único punto de luz blanca del juego, y ya hay sombras acercándose al fondo.</p>
+    </div>
+
+    <!-- 3 · Noche de horda -->
+    <div>
+      <div class="tel horda" id="t3">
+        <div class="recursos" data-n="50,8,32,24" data-alerta="1"></div>
+        <div class="txt"><span>¡La horda! Cientos de ellos golpean los muros. Se oyen gemidos hasta en los sueños.</span></div>
+        <div class="sabana">
+          <svg viewBox="0 0 272 368"><g clip-path="url(#marco)">
+            <rect width="272" height="368" fill="url(#luzRoja)" filter="url(#tela)"/>
+            <g fill="#4a0806" opacity=".6" filter="url(#lejos)">
+              <use href="#caminante" transform="translate(10 150) scale(.7)"/><use href="#caminante" transform="translate(80 140) scale(.65)"/>
+              <use href="#caminante" transform="translate(150 146) scale(.7)"/><use href="#caminante" transform="translate(210 150) scale(.68)"/>
+            </g>
+            <g fill="#1a0302" filter="url(#difusa)">
+              <use href="#caminante" transform="translate(-20 170) scale(1.05)"/><use href="#caminante" transform="translate(140 160) scale(1.1)"/>
+            </g>
+            <g fill="#070504">
+              <use href="#caminante" transform="translate(60 190) scale(1.3)"/>
+              <use href="#mano" transform="translate(-8 40) rotate(28) scale(1.6)"/>
+              <use href="#mano" transform="translate(196 8) rotate(-14) scale(1.5)"/>
+              <use href="#mano" transform="translate(262 230) rotate(-70) scale(1.6)"/>
+            </g>
+          </g></svg>
+        </div>
+        <div class="nombre">La Horda</div>
+        <div class="botones"><span>Defender los muros</span><span>Escondernos en silencio</span></div>
+        <div class="noche">Noche XV · horda</div>
+      </div>
+      <p class="pie-tel"><b>La luz cuenta el estado.</b> En noche de horda el fuego se vuelve rojo, hay capas de sombras a distintas distancias y manos que apoyan los dedos en la tela. Las defensas casi vacías se ven como un muro sin luz.</p>
+    </div>
+  </div>
+
+  <section class="guia">
+    <div>
+      <h2>Reglas del estilo</h2>
+      <ul>
+        <li><b>Todo es silueta.</b> Nada de rostros, emojis ni iconos de catálogo: personajes, objetos e interfaz se recortan en negro.</li>
+        <li><b>La silueta tiene que contar quién es.</b> Un rasgo exagerado por personaje: el tupé de Kevin, la gorra de Molina, la regadera de Don Ramiro, la corbata de Gerardo.</li>
+        <li><b>La luz es el estado.</b> Ámbar de fuego normal, rojo en horda, azul frío con la moral baja. Si el fuego se apaga, has muerto.</li>
+        <li><b>La sombra no miente.</b> La sombra proyectada puede mostrar lo que el personaje esconde (una mordida, un arma, una segunda intención).</li>
+        <li><b>La distancia es nitidez.</b> Cerca de la tela: negro y nítido. Lejos: más claro y borroso.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Color y letra</h2>
+      <div class="chips">
+        <span><i style="background:#070504"></i>Negro</span><span><i style="background:#ffb347"></i>Fuego</span><span><i style="background:#e8701e"></i>Brasa</span><span><i style="background:#c0201c"></i>Horda</span><span><i style="background:#6d9ccf"></i>Frío</span><span><i style="background:#f3e6cc"></i>Hueso</span>
+      </div>
+      <p><b>Grenze</b> para los nombres: afilada, a medio camino entre letra gótica y romana. <b>Spectral</b> para el texto de las cartas: legible y con un punto literario.</p>
+      <h2 style="margin-top:18px">Instrucción para la IA</h2>
+      <p><code>solid black silhouette of [personaje], shadow puppet style, crisp clean outline, one exaggerated identifying feature, full body or bust, plain white background, no interior detail, no text</code></p>
+      <p>Se genera la silueta sobre blanco y el juego pone la luz, el color y la tela. Así los 100 personajes salen coherentes aunque la IA varíe.</p>
+    </div>
+    <div>
+      <h2>Prueba de miniatura</h2>
+      <p>Una carta tiene que leerse al tamaño de un icono o de una captura en redes.</p>
+      <div class="mini" id="mini"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+  const iconos = ['r-comida','r-defensas','r-moral','r-medicina'], nombres = ['Comida','Defensas','Moral','Medicina'];
+  document.querySelectorAll('.recursos').forEach((div, j) => {
+    const n = div.dataset.n.split(',').map(Number), al = div.dataset.alerta;
+    div.innerHTML = n.map((v, i) => {
+      const id = `cl${j}${i}`, y = 46 - v * .46, col = String(i) === al ? '#ff4a2a' : '#ffb347';
+      return `<svg viewBox="0 0 46 46" role="img" aria-label="${nombres[i]}: ${v} de 100"><defs><clipPath id="${id}"><use href="#${iconos[i]}"/></clipPath></defs>
+        <use href="#${iconos[i]}" fill="#2a211b"/><rect y="${y}" width="46" height="46" fill="${col}" clip-path="url(#${id})"/></svg>`;
+    }).join('');
+  });
+  // Miniaturas: la misma sábana a 32, 64 y 96 px
+  const sab = [...document.querySelectorAll('.sabana svg')];
+  document.getElementById('mini').innerHTML = [[0,32],[0,64],[1,64],[2,64],[2,96]].map(([i, s]) =>
+    `<figure>${sab[i].outerHTML.replace('<svg ', `<svg width="${s * .74}" height="${s}" `)}${s} px</figure>`).join('');
+}
+</script>
+</body>
+</html>
