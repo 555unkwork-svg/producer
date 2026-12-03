@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos v2 — Último Refugio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Gochi+Hand&family=Archivo:wdth,wght@62..125,400..900&family=UnifrakturMaguntia&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Rubik+Mono+One&family=Abril+Fatface&family=Inter:wght@400;600&display=swap">
+<style>
+  body { margin: 0; padding: 40px 32px 56px; background: #17171a; color: #e8e6e1; font: 15px/1.5 Inter, system-ui, sans-serif; }
+  h1 { font-size: 26px; margin: 0 0 6px; font-weight: 600; }
+  .sub { color: #a9a7a1; margin: 0 0 32px; max-width: 70ch; }
+  .fila { display: grid; grid-template-columns: repeat(4, 340px); gap: 32px; align-items: start; }
+  .op h2 { font-size: 17px; margin: 18px 0 6px; font-weight: 600; }
+  .op p { margin: 0 0 8px; color: #b9b7b1; font-size: 13.5px; }
+  .op .ia { font-size: 12.5px; color: #a9a7a1; border-top: 1px solid #333; padding-top: 8px; margin-top: 10px; }
+  .op .ia b { color: #e8e6e1; font-weight: 600; }
+  .chips { display: flex; gap: 6px; margin: 8px 0; }
+  .chips i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #44444a; }
+
+  .tel { width: 340px; height: 680px; border-radius: 30px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; padding: 22px 20px 20px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .tel > * { position: relative; }
+  .barras { display: flex; justify-content: space-around; width: 100%; }
+  .b { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .b > svg { width: 28px; height: 28px; }
+  .txt { text-align: center; margin: 14px 0 14px; min-height: 76px; display: flex; align-items: center; justify-content: center; }
+  .carta { width: 232px; height: 300px; position: relative; flex: none; }
+  .carta > svg.fig { position: absolute; left: 50%; bottom: 0; width: 210px; height: 252px; transform: translateX(-50%); }
+  .pie { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .bt { display: flex; gap: 10px; width: 100%; }
+  .bt span { flex: 1; text-align: center; padding: 11px 6px; }
+
+  /* ============ 1 · CUADERNO DE CUADRÍCULA ============ */
+  .cua { background:
+      linear-gradient(90deg, transparent 38px, #e0503f 38px 39.5px, transparent 39.5px),
+      linear-gradient(#c9d4e3 1px, transparent 1px) 0 0 / 17px 17px,
+      linear-gradient(90deg, #c9d4e3 1px, transparent 1px) 0 0 / 17px 17px,
+      #f6f7f3; color: #1e3a8a; }
+  .cua .b { color: #1e3a8a; }
+  .cua .lv { width: 22px; height: 40px; border: 1.6px solid #1e3a8a; border-radius: 3px 5px 2px 4px; position: relative; overflow: hidden; }
+  .cua .lv i { position: absolute; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(-55deg, #1e3a8a 0 1.3px, transparent 1.3px 4px); }
+  .cua .txt { font-family: Kalam; font-size: 17px; line-height: 1.35; color: #1e3a8a; }
+  .cua .txt mark { background: linear-gradient(100deg, transparent 2%, #f7ff3c 4% 96%, transparent 98%); color: inherit; padding: 0 2px; }
+  .cua .carta { background: #fffef9; transform: rotate(4deg) translateX(18px); box-shadow: 0 6px 16px rgba(30,40,70,.25); }
+  .cua .carta::before { content: ''; position: absolute; top: -12px; left: 60px; width: 96px; height: 26px; background: rgba(247,255,60,.6); transform: rotate(-4deg); }
+  .cua .decision { position: absolute; top: 18px; left: 14px; font-family: 'Gochi Hand'; font-size: 26px; color: #c2271a; transform: rotate(-6deg); }
+  .cua .decision svg { position: absolute; inset: -12px -18px; width: calc(100% + 36px); height: calc(100% + 24px); }
+  .cua .nom { font-family: 'Gochi Hand'; font-size: 26px; color: #c2271a; }
+  .cua .bt span { font-family: Kalam; font-weight: 700; font-size: 17px; color: #1e3a8a; }
+  .cua .bt span:first-child { text-decoration: line-through 2px #c2271a; opacity: .8; }
+  .cua .dia { font-family: Kalam; color: #1e3a8a; font-size: 15px; letter-spacing: 2px; }
+
+  /* ============ 2 · RISOGRAFÍA DE EMERGENCIA ============ */
+  .riso { background: #f3f1ea; color: #0b4f9c; font-family: Archivo; }
+  .riso::before { content: ''; position: absolute; inset: 0; background: radial-gradient(#ff4fa3 1px, transparent 1.3px) 0 0 / 5px 5px; opacity: .25; mix-blend-mode: multiply; }
+  .riso .b { color: #0b4f9c; }
+  .riso .lv { width: 12px; height: 40px; background: rgba(11,79,156,.18); position: relative; }
+  .riso .lv i { position: absolute; left: 0; right: 0; bottom: 0; background: #0b4f9c; }
+  .riso .lv i::after { content: ''; position: absolute; inset: 0; transform: translate(3px, -2px); background: #ff4fa3; mix-blend-mode: multiply; }
+  .riso .txt { font-size: 16.5px; line-height: 1.35; font-weight: 500; font-variation-settings: 'wdth' 92; color: #133a6e; }
+  .riso .carta { background: #ff4fa3; overflow: hidden; }
+  .riso .carta::after { content: ''; position: absolute; inset: 0; background: radial-gradient(#0b4f9c 1.1px, transparent 1.5px) 0 0 / 6px 6px; opacity: .35; mix-blend-mode: multiply; }
+  .riso .carta svg { mix-blend-mode: multiply; }
+  .riso .sello { position: absolute; z-index: 2; top: 104px; left: -8px; right: -8px; text-align: center; font-weight: 900; font-variation-settings: 'wdth' 125; font-size: 30px; line-height: .95; color: #ffc6e1; background: #0b4f9c; padding: 8px 0; transform: rotate(-9deg); box-shadow: 0 4px 10px rgba(11,40,80,.35); }
+  .riso .nom { font-weight: 900; font-variation-settings: 'wdth' 125; font-size: 24px; letter-spacing: -.01em; color: #0b4f9c; position: relative; }
+  .riso .nom::after { content: attr(data-t); position: absolute; left: 3px; top: 2px; white-space: nowrap; color: #ff4fa3; mix-blend-mode: multiply; }
+  .riso .bt span { font-weight: 800; font-variation-settings: 'wdth' 110; font-size: 14px; border: 2.5px solid #0b4f9c; color: #0b4f9c; }
+  .riso .bt span + span { background: #0b4f9c; color: #f3f1ea; }
+  .riso .dia { font-weight: 700; font-variation-settings: 'wdth' 125; font-size: 12px; color: #0b4f9c; }
+
+  /* ============ 3 · LÁMINA DE COBRE ============ */
+  .cob { background: radial-gradient(120% 70% at 50% 40%, #1d2b27, #0e1513); color: #e7dcc4; }
+  .cob .b { color: #d39a6a; }
+  .cob .lv { width: 10px; height: 40px; border: 1px solid #d39a6a; border-radius: 5px; position: relative; overflow: hidden; }
+  .cob .lv i { position: absolute; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, #d39a6a 0 1px, transparent 1px 2.6px); }
+  .cob .txt { font-family: 'EB Garamond'; font-size: 18.5px; line-height: 1.32; }
+  .cob .carta { background: linear-gradient(135deg, #c98454, #9c5a31 45%, #d79a69 70%, #8a4d29); border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,220,180,.35), inset 0 0 0 9px rgba(60,25,10,.18); }
+  .cob .carta svg.fig { width: 200px; height: 240px; bottom: 12px; }
+  .cob .cinta { position: absolute; z-index: 2; left: 50%; top: 26px; transform: translateX(-50%); width: 250px; }
+  .cob .nom { font-family: UnifrakturMaguntia; font-size: 28px; color: #e7dcc4; margin-top: 6px; }
+  .cob .bt span { font-family: 'EB Garamond'; font-style: italic; font-size: 17px; color: #e7dcc4; border: 1px solid rgba(211,154,106,.6); border-radius: 2px; }
+  .cob .dia { font-family: 'EB Garamond'; font-variant: small-caps; color: #d39a6a; font-size: 14px; letter-spacing: .06em; }
+
+  /* ============ 4 · FOTOCOPIA EN PAPEL DE COLOR ============ */
+  .fot { background: #232220; color: #f2efe8; }
+  .fot::before { content: ''; position: absolute; inset: 0; filter: url(#xerox); opacity: .5; }
+  .fot .b { color: #f2efe8; }
+  .fot .lv { width: 14px; height: 40px; background: rgba(255,255,255,.12); position: relative; }
+  .fot .lv i { position: absolute; left: 0; right: 0; bottom: 0; background: #ffd21f; }
+  .fot .txt { font-family: 'Special Elite'; font-size: 16px; line-height: 1.4; }
+  .fot .carta { background: #ffd21f; transform: rotate(-2deg); box-shadow: 0 14px 22px rgba(0,0,0,.5); }
+  .fot .carta::before { content: ''; position: absolute; inset: 0; filter: url(#toner); mix-blend-mode: multiply; opacity: .55; }
+  .fot .grapa { position: absolute; z-index: 2; top: 10px; width: 26px; height: 5px; border: 2px solid #9a9a9a; border-bottom: 0; }
+  .fot .tira { position: absolute; z-index: 2; bottom: 26px; right: -22px; background: #f2efe8; color: #111; font-family: 'Special Elite'; font-size: 16px; padding: 6px 12px; transform: rotate(-6deg); box-shadow: 0 3px 6px rgba(0,0,0,.35); clip-path: polygon(0 6%, 4% 0, 100% 3%, 97% 100%, 2% 94%); }
+  .fot .nom { font-size: 20px; color: #111; display: flex; gap: 2px; }
+  .fot .nom b { padding: 1px 5px; background: #f2efe8; font-weight: 400; }
+  .fot .nom b:nth-child(3n+1) { font-family: 'Abril Fatface'; transform: rotate(-4deg); }
+  .fot .nom b:nth-child(3n+2) { font-family: 'Rubik Mono One'; font-size: 15px; background: #ff5fa2; transform: rotate(3deg); }
+  .fot .nom b:nth-child(3n) { font-family: 'Special Elite'; background: #ffd21f; transform: rotate(-2deg); }
+  .fot .bt span { font-family: 'Special Elite'; font-size: 16px; background: #f2efe8; color: #111; }
+  .fot .dia { font-family: 'Special Elite'; color: #b9b5ab; font-size: 13px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="temblor"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+    <filter id="xerox"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 2.2 -1.1"/></filter>
+    <filter id="toner"><feTurbulence type="fractalNoise" baseFrequency=".035 .6" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -2.2"/></filter>
+    <filter id="umbral"><feTurbulence type="fractalNoise" baseFrequency="1.1" seed="9" result="n"/><feComposite in="SourceGraphic" in2="n" operator="arithmetic" k1="0" k2="1" k3="-.35" k4="0"/></filter>
+    <pattern id="boli" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><rect width="4" height="1.1" fill="#1e3a8a"/></pattern>
+    <pattern id="boli2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="5" height=".9" fill="#1e3a8a"/></pattern>
+    <pattern id="semi" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="2.5" cy="2.5" r="1.6" fill="#0b4f9c"/></pattern>
+    <pattern id="semiG" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="2" cy="2" r=".9" fill="#0b4f9c"/></pattern>
+    <pattern id="buril" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="3.2" height="1.25" fill="#2a160a"/></pattern>
+    <pattern id="buril2" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="2.6" height=".8" fill="#2a160a"/></pattern>
+
+    <!-- El desconocido: partes reutilizables (viewBox 0 0 200 240) -->
+    <path id="p-torso" d="M14 240C18 196 44 172 78 163h44c34 9 60 33 64 77z"/>
+    <path id="p-capucha" d="M100 30C62 30 44 62 46 100c2 28 12 48 30 62h48c18-14 28-34 30-62 2-38-16-70-54-70z"/>
+    <path id="p-cara" d="M100 64c-20 0-29 20-27 42 2 22 13 38 27 38s25-16 27-38c2-22-7-42-27-42z"/>
+    <path id="p-sombra" d="M73 104c4-22 14-34 27-34s23 12 27 34c-8-10-17-14-27-14s-19 4-27 14z"/>
+    <path id="p-brazo" d="M56 214c22-15 62-20 98-11l4 18c-34-8-70-4-96 10z"/>
+    <path id="p-mano" d="M140 196c10-4 22 0 24 9s-6 16-16 16-16-6-14-14 2-9 6-11z"/>
+    <path id="p-ojos" d="M89 108h1.5M111 108h1.5M83 101l11 2M117 101l-11 2"/>
+    <path id="p-boca" d="M92 130c5-3 11-3 16 0"/>
+    <path id="p-sudor" d="M131 98c-3 5-3 9 0 10 3-1 3-5 0-10zM70 114c-3 5-3 9 0 10 3-1 3-5 0-10z"/>
+
+    <!-- Iconos de recursos dibujados (trazo 1.8) -->
+    <symbol id="i-comida" viewBox="0 0 28 28"><path d="M7 7c0-2 14-2 14 0v15c0 2-14 2-14 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7c0 2 14 2 14 0M7 12c0 2 14 2 14 0M7 18c0 2 14 2 14 0" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-defensas" viewBox="0 0 28 28"><path d="M5 23V9l4-3 4 3 4-3 4 3 3-2v16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 15h19M11 23v-4h6v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-moral" viewBox="0 0 28 28"><circle cx="9" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 23c1-4 3.5-6 6-6s5 2 6 6M13 23c1-4 3.5-6 6-6s5 2 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-medicina" viewBox="0 0 28 28"><path d="M19 4l5 5M21.5 6.5L9 19l-3 1 1-3L19.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 11l4 4M10 14l2 2M4 24l3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<h1>Último Refugio — direcciones de arte, segunda ronda</h1>
+<p class="sub">Las mismas cuatro ideas, ahora construidas desde su material real en vez de una plantilla crema y óxido. Cada pantalla muestra la carta a mitad de gesto (has elegido «dejar pasar»), porque ese momento es el que más se verá en capturas y vídeos. Iconos dibujados en lugar de emojis. Ilustración provisional hecha a código; la final se generaría con IA usando la instrucción de debajo.</p>
+
+<div class="fila">
+<!-- ===================== 1 ===================== -->
+<div class="op">
+  <div class="tel cua">
+    <div class="barras">
+      <div class="b"><svg><use href="#i-comida"/></svg><span class="lv"><i style="height:62%"></i></span></div>
+      <div class="b"><svg><use href="#i-defensas"/></svg><span class="lv"><i style="height:38%"></i></span></div>
+      <div class="b"><svg><use href="#i-moral"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+      <div class="b"><svg><use href="#i-medicina"/></svg><span class="lv"><i style="height:28%"></i></span></div>
+    </div>
+    <div class="txt"><span>Un hombre pide entrar. Lleva la manga bajada y suda mucho. <mark>«Es solo un resfriado».</mark></span></div>
+    <div class="carta">
+      <svg class="fig" viewBox="0 0 200 240" filter="url(#temblor)" fill="none" stroke="#1e3a8a" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#p-torso" fill="url(#boli2)" stroke-width="2"/>
+        <use href="#p-capucha" fill="url(#boli)" stroke-width="2.2"/>
+        <use href="#p-cara" fill="#fffef9" stroke-width="1.6"/>
+        <use href="#p-sombra" fill="url(#boli)" stroke="none"/>
+        <use href="#p-ojos" stroke-width="2"/><use href="#p-boca" stroke-width="1.6"/><use href="#p-sudor" stroke-width="1.3"/>
+        <use href="#p-brazo" fill="#fffef9" stroke-width="2"/><use href="#p-mano" fill="#fffef9" stroke-width="1.8"/>
+        <ellipse cx="108" cy="212" rx="22" ry="11" stroke="#c2271a" stroke-width="2.2" transform="rotate(-8 108 212)"/>
+        <path d="M128 202c14-12 26-22 40-26" stroke="#c2271a" stroke-width="1.8"/>
+      </svg>
+      <div class="decision">dejarlo pasar →
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" stroke="#c2271a" stroke-width="2.2"><path d="M14 34C10 12 70 4 120 6s76 12 72 30-60 22-110 20S8 46 22 26"/></svg>
+      </div>
+    </div>
+    <div class="pie">
+      <div class="nom">el desconocido</div>
+      <div class="bt"><span>← registrarlo</span><span>dejarlo pasar →</span></div>
+      <div class="dia">día 𝍸𝍸 𝍷𝍷𝍷𝍷</div>
+    </div>
+  </div>
+  <h2>1 · Cuaderno de cuadrícula</h2>
+  <p>El diario que hereda el siguiente líder, pero de verdad: cuaderno escolar de cuadrícula, boli azul, boli rojo para decidir y fosforito amarillo. Al deslizar, la opción queda rodeada en rojo; la otra se tacha. Los días se cuentan con palotes.</p>
+  <div class="chips"><i style="background:#f6f7f3"></i><i style="background:#1e3a8a"></i><i style="background:#c2271a"></i><i style="background:#f7ff3c"></i></div>
+  <p class="ia"><b>Instrucción IA:</b> «blue ballpoint pen sketch on squared school notebook paper, loose cross-hatching, single character portrait, no colour except blue ink, slightly wobbly lines».</p>
+</div>
+
+<!-- ===================== 2 ===================== -->
+<div class="op">
+  <div class="tel riso">
+    <div class="barras">
+      <div class="b"><svg><use href="#i-comida"/></svg><span class="lv"><i style="height:62%"></i></span></div>
+      <div class="b"><svg><use href="#i-defensas"/></svg><span class="lv"><i style="height:38%"></i></span></div>
+      <div class="b"><svg><use href="#i-moral"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+      <div class="b"><svg><use href="#i-medicina"/></svg><span class="lv"><i style="height:28%"></i></span></div>
+    </div>
+    <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+    <div class="carta">
+      <svg class="fig" viewBox="0 0 200 240">
+        <g transform="translate(-3 2)"><use href="#p-torso" fill="url(#semi)"/><use href="#p-capucha" fill="#0b4f9c"/><use href="#p-brazo" fill="url(#semiG)"/></g>
+        <use href="#p-cara" fill="#ffd0e6"/><use href="#p-sombra" fill="url(#semi)"/>
+        <use href="#p-ojos" fill="none" stroke="#0b4f9c" stroke-width="3"/><use href="#p-boca" fill="none" stroke="#0b4f9c" stroke-width="2.4"/>
+        <use href="#p-mano" fill="#ffd0e6"/><circle cx="110" cy="211" r="6" fill="#0b4f9c"/>
+      </svg>
+      <div class="sello">DEJARLO<br>PASAR</div>
+    </div>
+    <div class="pie">
+      <div class="nom" data-t="EL DESCONOCIDO">EL DESCONOCIDO</div>
+      <div class="bt"><span>Registrarlo</span><span>Dejarlo pasar</span></div>
+      <div class="dia">REFUGIO · DÍA 14</div>
+    </div>
+  </div>
+  <h2>2 · Risografía de emergencia</h2>
+  <p>Octavillas de protección civil impresas a dos tintas: rosa flúor y azul que, al superponerse, dan un morado sucio. El registro desajustado y el semitono son la textura. Las decisiones caen como un sello; las leyes de Molina serían bandos enteros.</p>
+  <div class="chips"><i style="background:#f3f1ea"></i><i style="background:#ff4fa3"></i><i style="background:#0b4f9c"></i><i style="background:#5a2f7d"></i></div>
+  <p class="ia"><b>Instrucción IA:</b> «two-colour risograph print, fluorescent pink and blue ink only, halftone dots, slight misregistration, flat bold shapes, single character portrait».</p>
+</div>
+
+<!-- ===================== 3 ===================== -->
+<div class="op">
+  <div class="tel cob">
+    <div class="barras">
+      <div class="b"><svg><use href="#i-comida"/></svg><span class="lv"><i style="height:62%"></i></span></div>
+      <div class="b"><svg><use href="#i-defensas"/></svg><span class="lv"><i style="height:38%"></i></span></div>
+      <div class="b"><svg><use href="#i-moral"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+      <div class="b"><svg><use href="#i-medicina"/></svg><span class="lv"><i style="height:28%"></i></span></div>
+    </div>
+    <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+    <div class="carta">
+      <svg class="cinta" viewBox="0 0 250 44">
+        <path d="M14 10h222l-10 12 10 12H14l10-12z" fill="#e7dcc4" stroke="#2a160a" stroke-width="1"/>
+        <path d="M24 14h202M24 30h202" stroke="#2a160a" stroke-width=".5"/>
+        <text x="125" y="27" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="15" fill="#2a160a">que pase, y que Dios nos guarde</text>
+      </svg>
+      <svg class="fig" viewBox="0 0 200 240" stroke="#2a160a" stroke-linecap="round">
+        <use href="#p-torso" fill="url(#buril)" stroke-width="1.4"/>
+        <use href="#p-capucha" fill="url(#buril2)" stroke-width="1.6"/>
+        <use href="#p-cara" fill="#d79a69" stroke-width="1.1"/>
+        <use href="#p-sombra" fill="url(#buril)" stroke="none"/>
+        <use href="#p-ojos" fill="none" stroke-width="1.8"/><use href="#p-boca" fill="none" stroke-width="1.2"/><use href="#p-sudor" fill="none" stroke-width="1"/>
+        <use href="#p-brazo" fill="url(#buril2)" stroke-width="1.4"/><use href="#p-mano" fill="#d79a69" stroke-width="1.2"/>
+        <g font-family="EB Garamond" font-style="italic" font-size="11" fill="#2a160a" stroke="none">
+          <path d="M112 212L176 168" stroke="#2a160a" stroke-width=".7"/><text x="168" y="162">a.</text>
+          <path d="M133 100L180 84" stroke="#2a160a" stroke-width=".7"/><text x="178" y="80">b.</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pie">
+      <div class="nom">El Desconocido</div>
+      <div class="bt"><span>Registrarlo</span><span>Dejarlo pasar</span></div>
+      <div class="dia">fig. xiv · a. la manga · b. el sudor</div>
+    </div>
+  </div>
+  <h2>3 · Lámina de cobre</h2>
+  <p>Cada personaje es una plancha de cobre grabada a buril, como las láminas de anatomía y los pliegos de peste. Notas al margen señalan los detalles sospechosos (a., b.). La decisión se despliega en una filactería grabada, con frase propia.</p>
+  <div class="chips"><i style="background:#0e1513"></i><i style="background:#b8723f"></i><i style="background:#2a160a"></i><i style="background:#e7dcc4"></i></div>
+  <p class="ia"><b>Instrucción IA:</b> «copperplate engraving, fine burin cross-hatching, dark brown lines on polished copper, anatomical plate with letter annotations, single character portrait».</p>
+</div>
+
+<!-- ===================== 4 ===================== -->
+<div class="op">
+  <div class="tel fot">
+    <div class="barras">
+      <div class="b"><svg><use href="#i-comida"/></svg><span class="lv"><i style="height:62%"></i></span></div>
+      <div class="b"><svg><use href="#i-defensas"/></svg><span class="lv"><i style="height:38%"></i></span></div>
+      <div class="b"><svg><use href="#i-moral"/></svg><span class="lv"><i style="height:55%"></i></span></div>
+      <div class="b"><svg><use href="#i-medicina"/></svg><span class="lv"><i style="height:28%"></i></span></div>
+    </div>
+    <div class="txt">Un hombre pide entrar. Lleva la manga bajada y suda mucho. «Es solo un resfriado».</div>
+    <div class="carta">
+      <span class="grapa" style="left:30px"></span><span class="grapa" style="right:30px"></span>
+      <svg class="fig" viewBox="0 0 200 240" filter="url(#umbral)">
+        <use href="#p-torso" fill="#111"/><use href="#p-capucha" fill="#111"/>
+        <use href="#p-cara" fill="#ffd21f"/><use href="#p-sombra" fill="#111"/>
+        <use href="#p-ojos" fill="none" stroke="#111" stroke-width="4"/><use href="#p-boca" fill="none" stroke="#111" stroke-width="3"/><use href="#p-sudor" fill="#111"/>
+        <use href="#p-brazo" fill="#111"/><use href="#p-mano" fill="#ffd21f" stroke="#111" stroke-width="3"/>
+      </svg>
+      <div class="tira">dejarlo pasar.</div>
+    </div>
+    <div class="pie">
+      <div class="nom"><b>el</b><b>DES</b><b>co</b><b>no</b><b>CI</b><b>do</b></div>
+      <div class="bt"><span>registrarlo</span><span>dejarlo pasar</span></div>
+      <div class="dia">nº 14 — fotocopia y pásalo</div>
+    </div>
+  </div>
+  <h2>4 · Fotocopia en papel de color</h2>
+  <p>Fanzine de superviviente: tóner negro sobre cartulina flúor, grapas y tiras escritas a máquina pegadas encima. Cada personaje tiene su papel (el desconocido en amarillo, Kevin en rosa, Molina en verde), así el mazo se reconoce de un vistazo.</p>
+  <div class="chips"><i style="background:#232220"></i><i style="background:#ffd21f"></i><i style="background:#ff5fa2"></i><i style="background:#3ddc84"></i></div>
+  <p class="ia"><b>Instrucción IA:</b> «high-contrast black toner photocopy, punk zine collage, harsh threshold, no grey tones, single character portrait, white background» (el color lo pone el papel en el juego).</p>
+</div>
+</div>
+</body>
+</html>
